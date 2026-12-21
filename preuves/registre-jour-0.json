@@ -1,0 +1,21 @@
+{
+  "bateaux": null,
+  "batiments": null,
+  "chiffres": null,
+  "commentaire_gagnant": null,
+  "date": "2026-12-21",
+  "habitants": [
+    "@alpacafarmer"
+  ],
+  "hugo": null,
+  "jour": 0,
+  "jour_precedent": null,
+  "nombre_habitants": 1,
+  "note": "Jetons, caisse et habitants sont fictifs. Seule l'empreinte de ce fichier est inscrite dans Bitcoin.",
+  "roles": {
+    "@alpacafarmer": "maire"
+  },
+  "serie": "Bitcoin City",
+  "voisins": null,
+  "vote": null
+}
