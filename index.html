@@ -145,7 +145,7 @@ html.grand .bas{width:100%;max-width:440px;margin-inline:auto}
 #marche .mh #mSon,#marche .mh #mVue{width:46px;padding:0;display:grid;place-items:center}
 #marche .mh .ic{width:23px;height:23px}
 #marche .mh button:active,#mAction:active{transform:scale(.96)}
-#mDevant{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 122px);transform:translateX(-50%);padding:7px 13px;border-radius:10px;background:rgba(16,24,54,.78);color:#fff;font:400 17px/1.15 var(--titre);white-space:nowrap}
+#mDevant{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 138px);transform:translateX(-50%);padding:7px 13px;border-radius:10px;background:rgba(16,24,54,.78);color:#fff;font:400 17px/1.15 var(--titre);white-space:nowrap}
 #mRepere{position:absolute;left:0;top:0;padding:6px 11px;border-radius:9px;background:var(--orange);color:#1b2238;font:400 14px/1.1 var(--titre);white-space:nowrap;box-shadow:var(--ombre);pointer-events:none}
 #mDevant:empty{display:none}
 #mListe{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 68px);width:min(270px,calc(100% - 24px));display:grid;gap:6px;padding:8px;border-radius:16px;background:var(--papier);box-shadow:var(--ombre);z-index:2}
@@ -164,11 +164,15 @@ html:has(#vCarte:not([hidden])) #mTaper{bottom:calc(env(safe-area-inset-bottom) 
 #mMission[hidden],#mSolide[hidden]{display:none}
 #mMission b{font:400 17px/1.1 var(--titre);letter-spacing:.2px}
 #mMission span{flex:none;font:600 13px/1 var(--texte);color:#5d6275}
+#mMission b{padding:8px 0;min-width:0}
+#mMission u{display:block;text-decoration:none}
+#mMission small{display:block;margin-top:4px;font:600 14px/1.2 var(--texte);color:#a34a00;letter-spacing:0}
+#mMission small:empty,#mMission.ok small{display:none}
 #mMission.ok{background:#2fae66;color:#fff}
-#mSolide{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 160px);max-width:460px;padding:8px 13px 10px;border-radius:12px;background:rgba(16,24,54,.78);color:#fff;font:600 13px/1 var(--texte)}
+#mSolide{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 176px);max-width:460px;padding:8px 13px 10px;border-radius:12px;background:rgba(16,24,54,.78);color:#fff;font:600 13px/1 var(--texte)}
 #mSolide u{display:block;height:10px;margin-top:7px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}
 #mSolide i{display:block;height:100%;width:100%;border-radius:5px;background:#ff3d57}
-#mFiche{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 122px);max-width:460px;max-height:calc(100% - 140px);overflow:auto;padding:17px 17px 14px;border-radius:18px;background:var(--papier);color:#1b2238;box-shadow:var(--ombre);z-index:3;cursor:auto;touch-action:pan-y}
+#mFiche{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 138px);max-width:460px;max-height:calc(100% - 156px);overflow:auto;padding:17px 17px 14px;border-radius:18px;background:var(--papier);color:#1b2238;box-shadow:var(--ombre);z-index:3;cursor:auto;touch-action:pan-y}
 #mFiche[hidden]{display:none}
 #mFiche h2{margin:0 44px 6px 0;font:400 25px/1.1 var(--titre)}
 #mFiche p{margin:0 0 13px;font-size:16px;line-height:1.4}
@@ -186,7 +190,7 @@ html:has(#vCarte:not([hidden])) #mTaper{bottom:calc(env(safe-area-inset-bottom) 
 #mBulle.on{opacity:1}
 #mFondu{position:absolute;inset:0;background:var(--nuit);opacity:0;transition:opacity .22s;pointer-events:none}
 #mFondu.on{opacity:1}
-#mAide{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 168px);transform:translateX(-50%);padding:11px 17px;border-radius:14px;background:rgba(16,24,54,.78);color:#fff;font-size:15px;line-height:1.45;text-align:center;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#mAide{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 182px);transform:translateX(-50%);padding:11px 17px;border-radius:14px;background:rgba(16,24,54,.78);color:#fff;font-size:15px;line-height:1.45;text-align:center;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 #mAide.parti{opacity:0}
 #mManette{position:absolute;left:84px;top:calc(100% - env(safe-area-inset-bottom) - 88px);width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.65);opacity:.6;transition:opacity .2s;pointer-events:none}
 #mManette.on{opacity:1}
@@ -336,7 +340,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 <div id="lieux"></div>
 <div id="etiqHack" class="etiq lieu"><span>HACKER ZONE</span></div>
 <div id="animVote" class="fixe" hidden></div>
-<div id="marche" hidden><div class="mh"><button id="mSortir" type="button">LA CARTE</button><button id="mLieux" type="button" aria-expanded="false">ALLER VOIR</button><i></i><button id="mSon" type="button"></button><button id="mVue" type="button"></button></div><button id="mMission" type="button" hidden><b></b><span></span></button><div id="mSolide" hidden><span>Solidité de la Hacker Zone : 100 %</span><u><i></i></u></div><div id="mRepere"></div><div id="mDevant"></div><div id="mBulle"></div><div id="mListe" hidden></div><button id="mAction" type="button" hidden></button><button id="mTaper" type="button" hidden>TAPER</button><button id="mSaut" type="button">SAUTER</button><div id="mFiche" hidden></div><div id="mFondu"></div><p id="mAide"><b>Touche le sol</b> pour y aller<br><span class="tel"><b>Pouce gauche</b> marcher · <b>droit</b> regarder</span><span class="pc"><b>ZQSD</b> marcher · <b>souris</b> regarder · <b>espace</b> sauter</span></p><div id="mManette"><i></i></div></div>
+<div id="marche" hidden><div class="mh"><button id="mSortir" type="button">LA CARTE</button><button id="mLieux" type="button" aria-expanded="false">ALLER VOIR</button><i></i><button id="mSon" type="button"></button><button id="mVue" type="button"></button></div><button id="mMission" type="button" hidden><b><u id="mNom"></u><small id="mFaire"></small></b><span></span></button><div id="mSolide" hidden><span>Solidité de la Hacker Zone : 100 %</span><u><i></i></u></div><div id="mRepere"></div><div id="mDevant"></div><div id="mBulle"></div><div id="mListe" hidden></div><button id="mAction" type="button" hidden></button><button id="mTaper" type="button" hidden>TAPER</button><button id="mSaut" type="button">SAUTER</button><div id="mFiche" hidden></div><div id="mFondu"></div><p id="mAide"><b>Touche le sol</b> pour y aller<br><span class="tel"><b>Pouce gauche</b> marcher · <b>droit</b> regarder</span><span class="pc"><b>ZQSD</b> marcher · <b>souris</b> regarder · <b>espace</b> sauter</span></p><div id="mManette"><i></i></div></div>
 <div id="etiqCaisse" class="etiq"><span id="etiqCaisseTxt"></span></div>
 <div id="etiqCible" class="etiq"><span id="etiqCibleTxt"></span></div>
 <div id="etiqMaison" class="etiq"><span id="etiqMaisonTxt"></span></div>
@@ -1545,7 +1549,7 @@ fragmentShader: 'varying float vP; uniform float uP; void main() { float h = cla
 function cadastre(cx, cz, demi, base, n) {
 const c = new THREE.OrthographicCamera(-demi, demi, demi, -demi, 0, 6), haut = base + CLIP, cible = new THREE.WebGLRenderTarget(n, n), px = new Uint8Array(n * n * 4), caches = [];
 c.position.set(cx, haut, cz); c.up.set(0, 0, -1); c.lookAt(cx, haut - 1, cz); c.updateMatrixWorld(); matRelief.uniforms.uP.value = 6;
-const mobile = new Set([mHabit, mReste, mCaisse, mCabine, mTrait, heros, camB, ciel, mFleur, mAile, mPous, mCible, orage, ...bateaux, ...commandos.map(q => q.z), ...navires.map(q => q.g), ...camions.map(q => q.g), ...nuages, ...forteresse.children.filter(o => o.userData.drone)]);
+const mobile = new Set([mHabit, mReste, mCaisse, mCabine, mTrait, heros, camB, ciel, mFleur, mAile, mPous, mCible, mEtin, mFente, mFlech, lueur, pointeur, canot, ...equipe, orage, ...bateaux, ...commandos.map(q => q.z), ...navires.map(q => q.g), ...camions.map(q => q.g), ...nuages, ...forteresse.children.filter(o => o.userData.drone)]);
 scene.traverse(o => { if (o.visible && (mobile.has(o) || o.isSprite || o.isLine || o.isPoints || o.material && o.material.transparent)) { o.visible = false; caches.push(o); } });
 montrerDetails(true); majJumeaux(c); trierTout(c); const fond = scene.background, clair = rendu.getClearAlpha(), cc = rendu.getClearColor(new THREE.Color()), omb = rendu.shadowMap.enabled; scene.background = null; scene.overrideMaterial = matRelief; rendu.shadowMap.enabled = false; rendu.setClearColor(0, 0);
 rendu.setRenderTarget(cible); rendu.clear(); rendu.render(scene, c); rendu.readRenderTargetPixels(cible, 0, 0, n, n, px); rendu.setRenderTarget(null);
@@ -1682,9 +1686,9 @@ if (!vue1) for (let d = .15; d <= 1.75; d += .1) if (murCam(m.x - s * ct * d, hy
 m.recul = but < m.recul ? (vue1 ? lerp(m.recul, 0, 1 - Math.exp(-9 * dt)) : but) : lerp(m.recul, but, 1 - Math.exp(-5 * dt)); heros.visible = true; { const v = m.recul > .42; if (heros.userData.vu !== v) { heros.userData.vu = v; heros.traverse(o => { if (o.isMesh) { o.material.colorWrite = o.material.depthWrite = v; } }); } }  // par tes yeux, il ne reste que ton ombre
 { const b = Math.sin(m.pas) * m.bal, g = Math.sin(m.geste * Math.PI) * .07, r = .004 * Math.sin(temps * 1.7), sa = m.auSol ? 0 : .025; mD.position.set(.1, -.148 + r + sa + b * .006, -.2 + b * .03 - g); mG.position.set(-.1, -.148 - r + sa - b * .006, -.2 - b * .03); mD.rotation.set(.32 + g * 3, .12, 0); mG.rotation.set(.32, -.12, 0); }
 m.fov = lerp(m.fov || 0, clamp(m.cours * 2 - 1) * (CALME ? 0 : 5), 1 - Math.exp(-5 * dt)); camB.fov = (aspect < 1 ? 76 + 8 * pres1 : 58 + 6 * pres1) + m.fov; camB.aspect = aspect; { const lat = Math.cos(m.pas) * .007 * m.bal; camB.position.set(m.x - s * ct * m.recul - c * lat, hy - st * m.recul, m.z - c * ct * m.recul + s * lat); } camB.lookAt(camB.position.x + s * ct, camB.position.y + st, camB.position.z + c * ct); camB.updateProjectionMatrix(); camB.updateMatrixWorld();
-{ const ph = places[m.h], th = A[ph.i], e = $('#mRepere'), cm = cibleM(), hx = cm ? cm[0] : th.x + ph.dx, hz = cm ? cm[2] : th.z + ph.dz, nomR = cm ? cm[3] : 'TA MAISON'; e.hidden = m.hugo || m.salle || m.trajet || Math.hypot(hx - m.x, hz - m.z) < 1.3; if (!e.hidden) { v3.set(hx, cm ? cm[1] : hautTuile(th) + HAUT_M[ph.type] * ph.ey + .15, hz).project(camB); const dos = v3.z > 1, x = dos ? -v3.x * 9 : v3.x, bord = Math.abs(x) > .8 || dos;
+{ const ph = places[m.h], th = A[ph.i], e = $('#mRepere'), b0 = guide.but, cm = b0 && b0.nom ? b0 : null, hx = cm ? cm.x : th.x + ph.dx, hz = cm ? cm.z : th.z + ph.dz, nomR = cm ? cm.nom + (cm.dist > 10 && !cm.mobile ? ' · ' + cm.dist + ' m' : '') : 'TA MAISON'; e.hidden = m.trajet || !cm && (!!courante() || m.hugo || m.salle || Math.hypot(hx - m.x, hz - m.z) < 1.3); if (!e.hidden) { v3.set(hx, cm ? cm.y + .2 : hautTuile(th) + HAUT_M[ph.type] * ph.ey + .15, hz).project(camB); const dos = v3.z > 1, x = dos ? -v3.x * 9 : v3.x, bord = Math.abs(x) > .8 || dos;
 const txt = bord ? (x < 0 ? '◀ ' + nomR : nomR + ' ▶') : nomR; if (e.textContent !== txt) e.textContent = txt;
-const px = bord ? (x < 0 ? 70 : innerWidth - 70) : clamp((x + 1) / 2 * innerWidth, 70, innerWidth - 70), py = clamp((1 - (bord ? .35 : v3.y)) / 2 * innerHeight, 200, innerHeight * .7); e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-100%)'; } }
+const px = bord ? (x < 0 ? e.offsetWidth / 2 + 8 : innerWidth - e.offsetWidth / 2 - 8) : clamp((x + 1) / 2 * innerWidth, e.offsetWidth / 2 + 8, innerWidth - e.offsetWidth / 2 - 8), py = clamp((1 - (bord ? .35 : v3.y)) / 2 * innerHeight, 218, innerHeight * .7); e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-100%)'; } }
 const posP = k => { const p = passants[k], a = A[p.a], b = A[p.b], u = Math.min(1, p.t), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; return vVoisin.set(a.x + dx * u - dz / l * p.cote, hRue(a, b, u) + .5, a.z + dz * u + dx / l * p.cote); };
 if (nImage % 10 === 0) { voisinP = -1; let bd = 1.5; if (!m.hugo && !m.salle && !m.trajet) for (let k = 0; k < nVivants[0]; k++) { if (passants[k].a < 0 || passants[k].b < 0 || habitant(k) === m.h) continue; const d = posP(k).distanceTo(vTete.set(m.x, m.pied + .5, m.z)); if (d < bd) { bd = d; voisinP = k; } } if (voisinP >= 0) { const hv = habitant(voisinP); recruter(hv); const t = ORDRE[hv] + ' : ' + (recrues.has(hv) ? 'Je viens avec toi !' : SALUTS[voisinP % SALUTS.length]); if ($('#mBulle').textContent !== t) $('#mBulle').textContent = t; } }
 { const e = $('#mBulle'); let on = voisinP >= 0 && passants[voisinP].b >= 0; if (on) { posP(voisinP).project(camB); on = vVoisin.z < 1 && Math.abs(vVoisin.x) < .95 && Math.abs(vVoisin.y) < .8; if (on) { const w = e.offsetWidth / 2 + 8; e.style.transform = 'translate(' + clamp((vVoisin.x + 1) / 2 * innerWidth, w, innerWidth - w).toFixed(1) + 'px,' + ((1 - vVoisin.y) / 2 * innerHeight).toFixed(1) + 'px) translate(-50%,-100%)'; } } e.classList.toggle('on', on); }
@@ -1701,7 +1705,8 @@ if (m.annonce > 0) m.annonce -= dt;
 if (nImage % 8 === 0) {  // où es-tu, et à qui est la maison devant toi ?
 let txt = ''; m.entree = null; const b = !m.hugo && (batDe(A[m.t]) || (v => v && batDe(v))(A[m.t].voisins.map(v => A[v]).find(v => batDe(v) && ((v.x - m.x) * Math.sin(m.cap) + (v.z - m.z) * Math.cos(m.cap)) > .7 * Math.hypot(v.x - m.x, v.z - m.z)))), dt0 = Math.hypot(m.x - A[centre].x, m.z - A[centre].z);
 const mien = (() => { if (m.hugo || echMaison[m.h] < .5) return false; const p = places[m.h], x = A[p.i].x + p.dx - m.x, z = A[p.i].z + p.dz - m.z, d = Math.hypot(x, z); return d < 2.6 && (x * Math.sin(m.cap) + z * Math.cos(m.cap)) / d > .85; })();
-if (mien) { vu('maison'); m.entree = {type: 'maison', h: m.h, texte: 'ENTRER CHEZ TOI'}; }
+if (auQuai()) m.entree = {type: 'bateau', texte: 'PRENDRE LE BATEAU'};
+else if (mien) { vu('maison'); m.entree = {type: 'maison', h: m.h, texte: 'ENTRER CHEZ TOI'}; }
 else if (m.hugo) { txt = 'La Hacker Zone'; vu('hugo'); if (Math.hypot(m.x - groupeHugo.position.x, m.z - groupeHugo.position.z) < 6.5 * echH) m.entree = {type: 'labo', texte: 'ENTRER DANS LE LABO'}; } else if (b) { txt = b.nom.charAt(0) + b.nom.slice(1).toLowerCase(); vu(b.type); if (PIECES[b.type]) m.entree = {type: b.type, texte: {hopital: 'ENTRER DANS L\'HÔPITAL', ferme: 'ENTRER DANS LA GRANGE', minage: 'ENTRER DANS LE HALL'}[b.type]}; } else if (dt0 < 2.6 || dt0 < 5.2 && ((A[centre].x - m.x) * Math.sin(m.cap) + (A[centre].z - m.z) * Math.cos(m.cap)) > .8 * dt0) { txt = 'La tour Bitcoin'; vu('tour'); m.entree = {type: 'tour', texte: 'ENTRER DANS LA TOUR'}; }
 else { let q0 = -1, bd = 2.4; const fs = Math.sin(m.face), fc = Math.cos(m.face); for (const q of new Set([m.t, ...A[m.t].voisins, ...A[m.t].voisins.flatMap(v => A[v].voisins)])) for (const k of maisonsDe[q]) { if (echMaison[k] < .5) continue; const x = A[q].x + places[k].dx - m.x, z = A[q].z + places[k].dz - m.z, d = Math.hypot(x, z); if (d < bd && (x * fs + z * fc) / d > .8) { bd = d; q0 = k; } } if (q0 === m.h) { txt = 'Ta maison'; if (bd < 1.5) vu('maison'); } else if (q0 >= 0) txt = 'Maison de ' + ORDRE[q0]; if (q0 >= 0 && bd < 1.5) m.entree = {type: 'maison', h: q0, texte: q0 === m.h ? 'ENTRER CHEZ TOI' : 'ENTRER CHEZ ' + ORDRE[q0]}; }
 if (m.entree) txt = '';  // le bouton le dit déjà
@@ -1787,9 +1792,9 @@ const e = panneau(2.6, .95, (x, w, h) => { const hu = Math.round(hugoDe(visite.j
 for (const x of [-2.6, 2.6]) { const r = new THREE.Group(); r.add(boite(.5, 1.3, 3.4, '#120c1c')); for (let y = 0; y < 4; y++) for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.012, .05, .34), luit(k % 3 ? 0xff2a44 : 0x7a1020)); b.position.set(-Math.sign(x) * .256, .25 + y * .28, -1.35 + k * .54); r.add(b); } p.objet(r, x, -.3, .5, 3.4, 1.3, 'LES CARTES DE HUGO', 'Il en branche de nouvelles toutes les 10 minutes.', '#e5233d', 'danger'); }
 const hugo = p.objet(bonhomme('#15121d', '#15121d', '#d9b295'), .62, .25, .2, .2, .5, 'HUGO', '« Qui t\'a laissé entrer ? » Il croit qu\'il va gagner. Votez, partagez : c\'est ce qui l\'arrête.', '#e5233d', 'danger'); hugo.children.slice(6, 8).forEach(o => o.material = luit(0xff2a44)); p.anime.push(() => { if (marche) hugo.rotation.y = Math.atan2(marche.x - hugo.position.x, marche.z - hugo.position.z); }); p.nom = 'Dans le labo de Hugo'; return p;
 }};
-function fermerPiece() { const m = marche; if (!m || !m.salle) return; scene.add(heros); scene.add(camB, mCible, mEtin, mFente); m.but = null; m.salle.s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }); m.salle = null; choisirMaison(-1); }
+function fermerPiece() { const m = marche; if (!m || !m.salle) return; scene.add(heros); scene.add(camB, mCible, mEtin, mFente, pointeur); m.but = null; m.salle.s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }); m.salle = null; choisirMaison(-1); }
 function entrerPiece(e) {
-const m = marche; m.geste = 1; m.dehors = {x: m.x, z: m.z, pied: m.pied, cap: m.cap, t: m.t, hugo: m.hugo}; fondu(() => { if (!marche) return; const p = PIECES[e.type](e.h); m.salle = p; m.but = null; m.vx = m.vz = 0; vibrer(12); p.s.add(heros); m.x = 0; m.z = p.D / 2 - .75; m.pied = 0; m.vy = 0; m.cap = m.face = Math.PI; m.tete = -.2; m.recul = 1.2; choisirMaison(-1); });
+if (e.type === 'bateau') return allerLieu('hugo'); const m = marche; m.geste = 1; m.dehors = {x: m.x, z: m.z, pied: m.pied, cap: m.cap, t: m.t, hugo: m.hugo}; fondu(() => { if (!marche) return; const p = PIECES[e.type](e.h); m.salle = p; m.but = null; m.vx = m.vz = 0; vibrer(12); p.s.add(heros); m.x = 0; m.z = p.D / 2 - .75; m.pied = 0; m.vy = 0; m.cap = m.face = Math.PI; m.tete = -.2; m.recul = 1.2; choisirMaison(-1); });
 }
 const ressortir = () => fondu(() => { const m = marche; if (!m || !m.salle) return; fermerPiece(); Object.assign(m, m.dehors, {vy: 0, cap: m.dehors.cap + Math.PI, face: m.dehors.cap + Math.PI, tete: -.16, recul: .4}); });
 const solPiece = (x, z) => { const p = marche.salle; if (Math.abs(x) > p.W / 2 - .06 || Math.abs(z) > p.D / 2 - .06) return NaN; let y = 0; for (const [a, b, c, d, h] of p.murs) if (x > a && x < c && z > b && z < d && h > y) y = h; return y > 1.4 ? NaN : y; };
@@ -1970,7 +1975,7 @@ else { c.z.visible = false; const v = (u - .8) / .2, bx = 4.95 * Math.cos(c.hall
 }); }
 vapeursHugo.forEach(s => { const p = (s.userData.p + temps * .12) % 1; s.position.set(s.userData.x + Math.sin(p * 7) * .3, 2.2 + p * 3.2, s.userData.z); const e = .7 + p * 2; s.scale.set(e, e, 1); s.material.opacity = (1 - p) * .5 * monteB; });
 if (marche) { marcher(dt, temps); visite.centre.x = camC.x = marche.x; visite.centre.z = camC.z = marche.z; visite.H = H = 16; visite.suivre = 0; }
-if (marche || ciel.visible || scene.fog.near < 1e4) { decorBalade(dt, temps); vivreMissions(dt, temps); }
+if (marche || ciel.visible || scene.fog.near < 1e4) { decorBalade(dt, temps); vivreMissions(dt, temps); guider(dt, temps); }
 if (!doigts.size && !marche && (elan.x || elan.y)) { glisserDe(elan.x * dt * 1000, elan.y * dt * 1000); const f = Math.exp(-5.5 * dt); elan.x *= f; elan.y *= f; if (Math.hypot(elan.x, elan.y) < .02) elan.x = elan.y = 0; }
 if (visite.H == null) { visite.centre.x = visite.centre.z = -distHugo(rVisF) / Math.SQRT2 * .44; visite.H = bornerH(vueEntiere()); visite.suivre = temps + 2.5; }
 else if (visite.suivre > temps && !doigts.size && !pv) { visite.centre.x = visite.centre.z = -distHugo(rVisF) / Math.SQRT2 * .44; visite.H = bornerH(vueEntiere()); }  // l'île grandit : la vue la suit
@@ -2026,7 +2031,7 @@ const repos = now - toucheA, bouge = repos < 1200 || marche && marche.bouge || e
 if (now - dessinA < (bouge ? 1000 / 60 : repos < 30000 ? 1000 / 30 : 50) - 4) return;
 dessinA = now; vientDeDessiner = true; image(now);
 }
-if (/[?&]test/.test(location.search)) window.__ville = {cogner: () => cogner(), finir, courante: () => courante(), ouvrirFiche, utiliser, equipe: () => equipe, allerA, voieLibre, hSol, voitures, rendu, image, entrer, sortir, libre, allerLieu, zoneHugo, zoneBat, solEn, sauter, heros, entrerPiece, surMer, navires, cargo, agir, ressortir, camB, groupeHugo_: groupeHugo, ruesV, voisinsRue, hautTuile, maisonsDe, get marche() { return marche; }, get camC() { return camC; }, places, echMaison, scene, cam, heure: () => ambiance, visite, BATS, A, groupeHugo};
+if (/[?&]test/.test(location.search)) window.__ville = {guide: () => guide, cogner: () => cogner(), finir, courante: () => courante(), ouvrirFiche, utiliser, equipe: () => equipe, allerA, voieLibre, hSol, voitures, rendu, image, entrer, sortir, libre, allerLieu, zoneHugo, zoneBat, solEn, sauter, heros, entrerPiece, surMer, navires, cargo, agir, ressortir, camB, groupeHugo_: groupeHugo, ruesV, voisinsRue, hautTuile, maisonsDe, get marche() { return marche; }, get camC() { return camC; }, places, echMaison, scene, cam, heure: () => ambiance, visite, BATS, A, groupeHugo};
 const tris = [], champT = new THREE.Frustum(), matT = new THREE.Matrix4(), spT = new THREE.Sphere(), cleT = new Float32Array(33);
 function trier(maitre, geos, {mats = [], rayon = 1, extra = null, plafond = 340} = {}) {
 const max = maitre.instanceMatrix.count, vues = [];
@@ -2258,13 +2263,13 @@ equipe.n = n; equipe.pour = m;
 }
 function majMission() {
 const q = courante(), e = $('#mMission'); if (!marche) return; e.hidden = !mListeM.length; const n = mListeM.length, k = mListeM.indexOf(q);
-if (mBravo <= 0) { e.classList.remove('ok'); e.firstElementChild.textContent = q ? q.nom : 'Missions finies'; e.lastElementChild.textContent = q ? (q.n ? mCompte + '/' + q.n : 'Mission ' + (k + 1) + '/' + n) : n + '/' + n; }
+if (mBravo <= 0) { e.classList.remove('ok'); $('#mNom').textContent = q ? q.nom : 'Missions finies'; e.lastElementChild.textContent = q ? (q.n ? mCompte + '/' + q.n : 'Mission ' + (k + 1) + '/' + n) : n + '/' + n; }
 $('#mSolide').hidden = !(q && q.id === 'assaut' && marche.hugo);
 masse1.visible = masse2.visible = aFait('masse'); for (const g of [masse1, masse2]) { g.userData.tete.visible = g.userData.bande.visible = !aFait('assaut'); g.userData.bande.material.emissive.set(aFait('charge') ? 0xffa020 : 0); g.userData.tete.material.color.set(aFait('charge') ? 0x7fc4ff : 0x6b7690); g.userData.tete.material.emissive.set(aFait('charge') ? 0x1c4a80 : 0); } casque.visible = aFait('casque');
 }
 function finir(id) {
 const q = courante(); if (!q || q.id !== id) return; mFaites.add(id); mCompte = 0; mClic = 0; try { localStorage.setItem(cleM(), JSON.stringify([...mFaites])); } catch {}
-mBravo = 2.4; const e = $('#mMission'); e.classList.add('ok'); e.firstElementChild.textContent = '✓ ' + q.bravo; e.lastElementChild.textContent = ''; vibrer([15, 40, 25]); tinter(); majMission(); if (id === 'assaut') setTimeout(() => marche && ouvrirFiche(true), 1100); else if (!$('#mFiche').hidden) ouvrirFiche();
+mBravo = 2.4; const e = $('#mMission'); e.classList.add('ok'); $('#mNom').textContent = '✓ ' + q.bravo; e.lastElementChild.textContent = ''; vibrer([15, 40, 25]); tinter(); majMission(); if (id === 'assaut') setTimeout(() => marche && ouvrirFiche(true), 1100); else if (!$('#mFiche').hidden) ouvrirFiche();
 }
 const compter = id => { const q = courante(); if (!q || q.id !== id) return; if (++mCompte >= q.n) finir(id); else majMission(); };
 function ouvrirFiche(bilan) {
@@ -2277,7 +2282,7 @@ haut.append(el('h2', null, q.nom), el('p', null, q.info));
 if (q.reseau) {
 const l = el('a', 'go', 'OUVRIR ' + RESEAUX[q.reseau].nom.toUpperCase()); l.href = LIENS[q.reseau]; l.target = '_blank'; l.rel = 'noopener'; l.style.background = q.reseau === 'tiktok' ? '#14141c' : RESEAUX[q.reseau].coul; l.style.color = '#fff';
 const fait = b('C\'EST FAIT', () => finir(q.id), 'non'); fait.hidden = !mClic; l.onclick = () => { mClic = performance.now(); setTimeout(() => { fait.hidden = false; }, 1500); }; haut.append(l, fait);
-} else if (q.lieu && !(q.id === 'assaut' && marche.hugo && !marche.salle)) haut.append(b('Y ALLER', () => { fermer(); allerLieu(q.lieu); }, 'go')); else haut.append(b('C\'EST PARTI', fermer, 'go'));
+} else if (q.lieu && !(q.id === 'assaut' && marche.hugo && !marche.salle)) { const loin = marche.hugo && q.lieu !== 'hugo'; if (!loin) haut.append(b('SUIVRE LES FLÈCHES', fermer, 'go')); haut.append(b(loin ? 'RENTRER EN VILLE' : 'Y ALLER DIRECTEMENT', () => { fermer(); allerLieu(q.lieu); }, loin ? 'go' : 'non')); } else if (q.id === 'voisins' && marche.hugo) haut.append(b('RENTRER EN VILLE', () => { fermer(); allerLieu('maison'); }, 'go')); else haut.append(b('C\'EST PARTI', fermer, 'go'));
 }
 const l = el('ol'); mListeM.forEach(x => { const f = aFait(x.id), i = el('li', f ? 'fait' : x === q ? 'la' : '', x.nom); i.append(el('i', null, f ? '✓' : x === q ? 'maintenant' : 'bloquée')); l.append(i); });
 const x = b('✕', fermer, 'x'); x.setAttribute('aria-label', 'Fermer les missions'); f.append(x, haut, l); f.hidden = false;
@@ -2290,7 +2295,6 @@ const la = new Set(lieuxVille().map(q => q.k)); mListeM = MISSIONS.filter(q => q
 try { mFaites = new Set(JSON.parse(localStorage.getItem(cleM()) || '[]')); } catch {} $('#mFiche').hidden = true; majMission();
 }
 function objetM(q) { if (q.nom === 'TON COFFRE' && /^FERMER/.test(q.action)) finir('masse'); const x = ACTIONS[q.nom]; if (x) finir(x[0]); }
-const cibleM = () => { const q = courante(), k = q && q.lieu; if (!k || k === 'maison') return null; if (k === 'tour') return [A[centre].x, 3, A[centre].z, 'LA TOUR']; if (k === 'hugo') return [groupeHugo.position.x, 5 * echH, groupeHugo.position.z, 'HACKER ZONE']; const b = BATS.find(b => b.type === k); return b ? [b.g.position.x, b.g.position.y + 1.6, b.g.position.z, {ferme: 'LA GRANGE', hopital: 'L\'HÔPITAL', minage: 'LE MINAGE'}[k] || 'ICI'] : null; };
 function recruter(h) { if (!estM('voisins') || recrues.has(h)) return; recrues.add(h); compter('voisins'); }
 const peutTaper = () => { const m = marche; return !!m && !m.trajet && (m.hugo || !!m.salle && (m.dehors.hugo || estM('foin') && m.salle.nom === 'Dans la grange')); };
 const cogner = () => { const m = marche; if (!peutTaper() || m.coup > .3) return; m.coup = 1; m.tape = true; bruitPas(1500, .05); };
@@ -2316,7 +2320,7 @@ if (coupsH === 10) sirene(); if (coupsH % 9 === 0 && !m.salle) prochainEclair = 
 }
 function vivreMissions(dt, temps) {
 const m = marche; if (!m) { mEtin.visible = mFente.visible = false; equipe.forEach(e => { e.visible = false; }); return; } const sc = m.salle ? m.salle.s : scene; if (mEtin.parent !== sc) sc.add(mEtin, mFente);
-if (mBravo > 0) { mBravo -= dt; if (mBravo <= 0) majMission(); } if (nImage % 8 === 0) { const t = peutTaper(); if ($('#mTaper').hidden === t) { $('#mTaper').hidden = !t; majMission(); } }
+if (mBravo > 0) { mBravo -= dt; if (mBravo <= 0) { majMission(); const q = courante(); if (q && q.reseau && $('#mFiche').hidden && !m.trajet) ouvrirFiche(); } } if (nImage % 8 === 0) { const t = peutTaper(); if ($('#mTaper').hidden === t) { $('#mTaper').hidden = !t; majMission(); } }
 if (m.charge && nImage % 5 === 0) { if (devant()) { m.charge = false; m.but = null; cogner(); } else if (!m.but) m.charge = false; }
 if (m.coup > 0) { m.coup = Math.max(0, m.coup - dt * 3); if (m.tape && m.coup < .55) { m.tape = false; impact(); } const u = 1 - m.coup, r = u < .3 ? u / .3 * .75 : u < .45 ? lerp(.75, -1.05, (u - .3) / .15) : lerp(-1.05, 0, (u - .45) / .55); mD.rotation.x += r; mD.position.z -= r < 0 ? -r * .07 : 0; mD.position.x -= .05 * Math.sin(u * Math.PI); bD.rotation.x = -1.4 - r * 1.3; }
 m.secoue = Math.max(0, (m.secoue || 0) - dt * 5); if (m.secoue > 0 && !CALME) { camB.position.x += (Math.random() - .5) * .018 * m.secoue; camB.position.y += (Math.random() - .5) * .022 * m.secoue; camB.updateMatrixWorld(); }
@@ -2324,6 +2328,45 @@ mEtin.visible = etins[0].v > 0; if (mEtin.visible) { etins.forEach((e, k) => { e
 m.fente = Math.max(0, (m.fente || 0) - dt * .9); mFente.visible = m.fente > 0; mFente.material.opacity = Math.min(1, m.fente * 2); mFente.scale.setScalar(.35 + .65 * Math.min(1, m.fente * 1.6));
 const la = m.hugo && !m.salle && aFait('voisins'); if (la && equipe.pour !== m) placerEquipe(); equipe.forEach((e, k) => { e.visible = !!la && k < equipe.n; if (e.visible) { const w = temps * 5 + e.userData.ph, c = Math.sin(w); e.userData.bras.rotation.x = .5 + c * .9; e.position.y = e.userData.y + Math.max(0, c) * .03; } });
 }
+const NFL = 22, PAS_FL = .62, mFlech = new THREE.InstancedMesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, .15, -.17, 0, -.03, -.17, 0, -.14, 0, 0, .15, -.17, 0, -.14, 0, 0, .04, 0, 0, .15, .17, 0, -.14, .17, 0, -.03, 0, 0, .15, 0, 0, .04, .17, 0, -.14], 3)), new THREE.MeshBasicMaterial({color: 0xff9a1f, side: THREE.DoubleSide, toneMapped: false, fog: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3}), NFL); mFlech.frustumCulled = false; mFlech.visible = false; scene.add(mFlech);
+const lueur = (() => { const g = new THREE.CylinderGeometry(.34, .34, 9, 16, 1, true).translate(0, 4.5, 0), p = g.attributes.position, c = new Float32Array(p.count * 4); for (let k = 0; k < p.count; k++) c.set([1, .62, .12, p.getY(k) > 4 ? 0 : .75], k * 4); g.setAttribute('color', new THREE.BufferAttribute(c, 4)); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false})); })(); lueur.visible = false; scene.add(lueur);
+const pointeur = new THREE.Mesh(new THREE.ConeGeometry(.075, .15, 4).rotateX(Math.PI), new THREE.MeshBasicMaterial({color: 0xff9a1f, toneMapped: false, fog: false})); pointeur.visible = false; scene.add(pointeur);
+const LIEU_M = {maison: 'TA MAISON', ferme: 'LA GRANGE', hopital: 'L\'HÔPITAL', minage: 'LE MINAGE'}, VERS_M = {maison: 'ta maison', ferme: 'la grange', hopital: 'l\'hôpital', minage: 'la ferme de minage'};
+const OBJET_M = {masse: ['TON COFFRE', .95, 'LE COFFRE', 'Ouvre le coffre'], foin: ['LE FOIN', .85, 'LE FOIN', 'Avance, puis touche TAPER'], casque: ['LE MÉDECIN', .7, 'LE MÉDECIN', 'Va parler au médecin'], charge: ['LE TECHNICIEN', .7, 'LE TECHNICIEN', 'Va parler au technicien'], plan: ['LE PLAN DE HUGO', 1.3, 'LE PLAN', 'Contourne la machine, le plan est au mur']};
+let guide = {but: null, pts: [], long: 0, cle: '', texte: ''}, quaiM = null;
+function cheminM(s, e) { const de = new Map([[s, -1]]), f = [s]; for (let k = 0; k < f.length && !de.has(e); k++) for (const v of voisinsRue[f[k]]) if (!de.has(v) && enRue(A[v])) { de.set(v, f[k]); f.push(v); } const l = []; if (de.has(e)) for (let c = e; c >= 0; c = de.get(c)) l.unshift(c); return l; }
+function trouverQuai() { if (quaiM && quaiM.pour === marche) return quaiM; const r = (rayonDe(rVisF) + 1.6) * -Math.SQRT1_2, s = rueVers(marche.x, marche.z, 0); let b = s, bd = 1e9; for (const i of ruesV) { const t = A[i], d = Math.hypot(t.x - r, t.z - r); if (enRue(t) && d < bd && cheminM(s, i).length) { bd = d; b = i; } } return quaiM = {pour: marche, i: b, x: A[b].x, z: A[b].z, cx: r, cz: r}; }
+const bateauM = () => { const q = marche && courante(); return !!q && q.lieu === 'hugo' && !marche.hugo && !marche.salle && !marche.trajet; }, auQuai = () => { if (!bateauM()) return false; const q = trouverQuai(); return Math.hypot(q.x - marche.x, q.z - marche.z) < 1.7; };
+function butM() {
+const m = marche, q = courante(); if (!q) return null; if (m.trajet) return {faire: 'Le bateau t\'emmène'};
+if (q.reseau) return {faire: 'Touche ici pour ouvrir ' + RESEAUX[q.reseau].nom};
+if (m.salle) { const o = OBJET_M[q.id], ob = o && m.salle.objets.find(x => x.nom === o[0]); if (ob) return {x: ob.o.position.x, y: o[1], z: ob.o.position.z, nom: o[2], faire: m.pres && m.pres.nom === o[0] && q.id !== 'foin' ? 'Touche ' + (actionM(m.pres) || m.pres.action) : o[3], piece: true}; if (q.id === 'assaut' && m.dehors.hugo) return {faire: 'Touche TAPER pour frapper'}; return {faire: 'Touche RESSORTIR'}; }
+if (q.id === 'voisins') { let b = -1, bd = 1e9; if (!m.hugo) for (let k = 0; k < nVivants[0]; k++) { const p = passants[k]; if (p.a < 0 || p.b < 0 || habitant(k) === m.h || recrues.has(habitant(k))) continue; const d = Math.hypot(A[p.a].x - m.x, A[p.a].z - m.z) - (k === guide.voisin ? 1.5 : 0); if (d < bd) { bd = d; b = k; } } guide.voisin = b; if (b < 0) return {faire: m.hugo ? 'Touche ici pour rentrer en ville' : 'Marche dans la rue'}; const p = passants[b], u = Math.min(1, p.t), a = A[p.a], c = A[p.b], dx = c.x - a.x, dz = c.z - a.z, l = Math.hypot(dx, dz) || 1; return {x: a.x + dx * u - dz / l * p.cote, y: hRue(a, c, u) + .72, z: a.z + dz * u + dx / l * p.cote, nom: 'UN VOISIN', sol: p.a, mobile: true, faire: 'Approche-toi des gens dans la rue'}; }
+if (q.lieu === 'hugo') { if (m.hugo) return q.id === 'plan' ? {x: groupeHugo.position.x, y: 2.2 * echH, z: groupeHugo.position.z, nom: 'LE LABO', faire: 'Touche ENTRER DANS LE LABO'} : {faire: 'Touche TAPER pour frapper'}; if (auQuai()) return {faire: 'Touche PRENDRE LE BATEAU'}; const k = trouverQuai(); return {x: k.x, y: hautTuile(A[k.i]) + .8, z: k.z, nom: 'LE BATEAU', sol: k.i, quai: true, faire: 'Suis les flèches jusqu\'au bateau'}; }
+if (m.hugo) return {faire: 'Touche ici pour rentrer en ville'};
+const ici = m.entree && (q.lieu === 'maison' ? m.entree.h === m.h : m.entree.type === q.lieu); let x, y, z;
+if (q.lieu === 'maison') { const p = places[m.h], t = A[p.i]; x = t.x + p.dx; z = t.z + p.dz; y = hautTuile(t) + HAUT_M[p.type] * p.ey + .15; } else { const b = BATS.find(b => b.type === q.lieu).g.position; x = b.x; z = b.z; y = b.y + 1.6; }
+return {x, y, z, nom: LIEU_M[q.lieu], sol: rueVers(x, z, 0), faire: ici ? 'Touche ' + m.entree.texte : 'Suis les flèches jusqu\'à ' + VERS_M[q.lieu]};
+}
+function guider(dt, temps) {
+const m = marche; if (!m) { mFlech.visible = lueur.visible = pointeur.visible = false; guide.but = null; return; }
+if (nImage % 6 === 0 || !guide.but) {
+const b = guide.but = butM() || {}; const e = $('#mFaire'), t = courante() ? b.faire || '' : ''; if (e.textContent !== t) e.textContent = t; const r = b.sol >= 0 && !m.salle && !m.trajet && !m.hugo;
+if (r) { const s = rueVers(m.x, m.z, 0), cle = s + '>' + b.sol; if (guide.cle !== cle) { guide.cle = cle; guide.cases = cheminM(s, b.sol).map(i => A[i]); } let l = guide.cases || []; if (l.length > 1 && Math.hypot(l[1].x - m.x, l[1].z - m.z) < 1.8) l = l.slice(1); guide.pts = [{x: m.x, z: m.z}, ...l]; } else { guide.pts = []; guide.cle = ''; }
+guide.long = 0; for (let k = 1; k < guide.pts.length; k++) guide.long += Math.hypot(guide.pts[k].x - guide.pts[k - 1].x, guide.pts[k].z - guide.pts[k - 1].z); b.dist = guide.pts.length ? Math.max(10, Math.round(guide.long * .4) * 10) : 0;
+}
+{ const q = courante(), la = (q ? q.id : '') + (m.salle ? m.salle.nom : m.hugo ? 'h' : m.trajet ? 't' : 'v'); if (guide.la !== la && mBravo <= 0) { guide.la = la; guide.tourne = 1.3; } if (regard.id !== null || m.jx || m.jy || m.trajet) guide.tourne = 0;
+const c = guide.pts.length > 2 ? guide.pts[guide.pts.length > 3 && Math.hypot(guide.pts[1].x - m.x, guide.pts[1].z - m.z) < .9 ? 2 : 1] : guide.but.x !== undefined ? guide.but : null; if (guide.tourne > 0 && c) { guide.tourne -= dt; const e = Math.atan2(c.x - m.x, c.z - m.z) - m.cap; m.cap += Math.atan2(Math.sin(e), Math.cos(e)) * (1 - Math.exp(-4.5 * dt)); m.bouge = true; } }
+const b = guide.but, sc = m.salle ? m.salle.s : scene; if (pointeur.parent !== sc) sc.add(pointeur);
+const P = guide.pts; mFlech.visible = P.length > 1 && guide.long > 1; if (mFlech.visible) {
+let n = 0; const ph = CALME ? 0 : (temps * .9) % PAS_FL, L = guide.long; let k = P.length - 1, fait = 0, seg = Math.hypot(P[k].x - P[k - 1].x, P[k].z - P[k - 1].z), i0 = m.t; const l = []; for (let d = PAS_FL - ph; d < L - .45; d += PAS_FL) { while (d > fait + seg && k > 1) { fait += seg; k--; seg = Math.hypot(P[k].x - P[k - 1].x, P[k].z - P[k - 1].z); } const u = clamp((d - fait) / (seg || 1)); l.push([lerp(P[k].x, P[k - 1].x, u), lerp(P[k].z, P[k - 1].z, u), Math.atan2(P[k].x - P[k - 1].x, P[k].z - P[k - 1].z), L - d]); }
+for (const [x, z, a, d] of l.slice(-NFL).reverse()) { for (let j = 0; j < 3; j++) i0 = caseProche(i0, x, z)[0]; const y = hSol(i0, x, z), s = Math.sin(a) * .12, c = Math.cos(a) * .12, av = hSol(caseProche(i0, x + s, z + c)[0], x + s, z + c), ar = hSol(caseProche(i0, x - s, z - c)[0], x - s, z - c); qR.setFromAxisAngle(axeY, a); qA.setFromAxisAngle(axeX, -Math.atan2(clamp(av - ar, -.25, .25), .24)); mFlech.setMatrixAt(n++, m4.compose(v3.set(x, Math.max(y, (av + ar) / 2) + .035, z), qR.multiply(qA), s3.setScalar(clamp((d - .45) * 3) * clamp((NFL * PAS_FL - d) * .6 + .2)))); }
+mFlech.count = n; mFlech.instanceMatrix.needsUpdate = true; }
+lueur.visible = P.length > 1 && !b.mobile && guide.long > 2.2; if (lueur.visible) { lueur.position.set(b.x, b.y - .1, b.z); lueur.material.opacity = .8 + (CALME ? 0 : .2 * Math.sin(temps * 3)); }
+pointeur.visible = b.x !== undefined && !!(b.piece || b.mobile || b.quai); if (pointeur.visible) { pointeur.position.set(b.x, b.y + (CALME ? 0 : Math.abs(Math.sin(temps * 3.5)) * .1), b.z + (b.nom === 'LE PLAN' ? .15 : 0)); pointeur.rotation.y = temps * 2; }
+if (!m.trajet) { canot.visible = bateauM(); if (canot.visible) { const k = trouverQuai(); canot.position.set(k.cx, ETAT.mer + .06, k.cz); canot.rotation.set(0, -2.356, 0); } }
+}
+const axeX = new THREE.Vector3(1, 0, 0);
 jumeler(); requestAnimationFrame(boucle);
 }
 const fps = [];
