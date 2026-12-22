@@ -617,7 +617,7 @@ if (voler) visite.vol = true;
 function chercher(nom) {
 const c = norm(nom); if (!c) return;
 const a = ARRIVEE.get(c);
-if (!a) { montrerInfo('@' + c + ' n\'habite pas encore ici', 'Commente la vidéo du jour : ton nom sera gravé ce soir à minuit.', '#b9b3a4', 'maison'); return; }
+if (!a) { montrerInfo('Tu ne te trouves pas ?', 'Vérifie que tu es bien abonné. Et si tu viens de YouTube, l\'export des abonnés est plus long, je n\'ai pas encore tout le monde. Mets ton pseudo en commentaire, je t\'ajoute au prochain jour.', '#b9b3a4', 'maison'); return; }
 if (D[visite.jour].jour < a.jour) visite.jour = D.length - 1;
 majVisite(); choisirMaison(a.i, true); etat.impulsion = a.i;
 }
