@@ -145,7 +145,7 @@ html.grand .bas{width:100%;max-width:440px;margin-inline:auto}
 #marche .mh #mSon,#marche .mh #mVue{width:46px;padding:0;display:grid;place-items:center}
 #marche .mh .ic{width:23px;height:23px}
 #marche .mh button:active,#mAction:active{transform:scale(.96)}
-#mDevant{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);padding:7px 13px;border-radius:10px;background:rgba(16,24,54,.78);color:#fff;font:400 17px/1.15 var(--titre);white-space:nowrap}
+#mDevant{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 122px);transform:translateX(-50%);padding:7px 13px;border-radius:10px;background:rgba(16,24,54,.78);color:#fff;font:400 17px/1.15 var(--titre);white-space:nowrap}
 #mRepere{position:absolute;left:0;top:0;padding:6px 11px;border-radius:9px;background:var(--orange);color:#1b2238;font:400 14px/1.1 var(--titre);white-space:nowrap;box-shadow:var(--ombre);pointer-events:none}
 #mDevant:empty{display:none}
 #mListe{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 68px);width:min(270px,calc(100% - 24px));display:grid;gap:6px;padding:8px;border-radius:16px;background:var(--papier);box-shadow:var(--ombre);z-index:2}
@@ -157,12 +157,36 @@ html:has(#vCarte:not([hidden])) #mAction{bottom:calc(env(safe-area-inset-bottom)
 html:has(#vCarte:not([hidden])) #mManette:not(.on){opacity:0}
 #mSaut{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:84px;height:84px;border-radius:50%;background:var(--papier);box-shadow:var(--ombre);font:400 15px/1 var(--titre);touch-action:none}
 html:has(#vCarte:not([hidden])) #mSaut{bottom:calc(env(safe-area-inset-bottom) + 172px)}
-#mSaut:active{transform:scale(.94)}
+#mSaut:active,#mTaper:active{transform:scale(.94)}
+#mTaper{position:absolute;right:114px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:84px;height:84px;border-radius:50%;background:#e5233d;color:#fff;box-shadow:var(--ombre);font:400 17px/1 var(--titre);touch-action:none}
+html:has(#vCarte:not([hidden])) #mTaper{bottom:calc(env(safe-area-inset-bottom) + 172px)}
+#mMission{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 68px);max-width:460px;min-height:46px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:13px;background:var(--papier);color:#1b2238;box-shadow:var(--ombre);text-align:left;transition:background .25s}
+#mMission[hidden],#mSolide[hidden]{display:none}
+#mMission b{font:400 17px/1.1 var(--titre);letter-spacing:.2px}
+#mMission span{flex:none;font:600 13px/1 var(--texte);color:#5d6275}
+#mMission.ok{background:#2fae66;color:#fff}
+#mSolide{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 160px);max-width:460px;padding:8px 13px 10px;border-radius:12px;background:rgba(16,24,54,.78);color:#fff;font:600 13px/1 var(--texte)}
+#mSolide u{display:block;height:10px;margin-top:7px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}
+#mSolide i{display:block;height:100%;width:100%;border-radius:5px;background:#ff3d57}
+#mFiche{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 122px);max-width:460px;max-height:calc(100% - 140px);overflow:auto;padding:17px 17px 14px;border-radius:18px;background:var(--papier);color:#1b2238;box-shadow:var(--ombre);z-index:3;cursor:auto;touch-action:pan-y}
+#mFiche[hidden]{display:none}
+#mFiche h2{margin:0 44px 6px 0;font:400 25px/1.1 var(--titre)}
+#mFiche p{margin:0 0 13px;font-size:16px;line-height:1.4}
+#mFiche .go,#mFiche .non{display:grid;place-items:center;width:100%;min-height:50px;margin-top:8px;border-radius:13px;font:400 18px/1 var(--titre);text-decoration:none;background:var(--orange);color:#1b2238}
+#mFiche .non{background:#f0e4cb}
+#mFiche .go[hidden],#mFiche .non[hidden]{display:none}
+#mFiche .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:12px;font-size:18px;color:#1b2238}
+#mFiche ol{list-style:none;margin:14px 0 0;padding:0}
+#mFiche li{display:flex;justify-content:space-between;gap:10px;padding:5.5px 0;font-size:14.5px;color:#6b6f80}
+#mFiche li i{font-style:normal}
+#mFiche li.la{color:#1b2238;font-weight:700}
+#mFiche li.fait{color:#1f7f49}
+@media (max-height:700px){#mFiche li{padding:2.5px 0}#mFiche p{margin-bottom:8px}}
 #mBulle{position:absolute;left:0;top:0;padding:6px 11px;border-radius:11px;background:#fff;color:#1b2238;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:var(--ombre);opacity:0;transition:opacity .2s;pointer-events:none}
 #mBulle.on{opacity:1}
 #mFondu{position:absolute;inset:0;background:var(--nuit);opacity:0;transition:opacity .22s;pointer-events:none}
 #mFondu.on{opacity:1}
-#mAide{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);padding:11px 17px;border-radius:14px;background:rgba(16,24,54,.78);color:#fff;font-size:15px;line-height:1.45;text-align:center;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#mAide{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 168px);transform:translateX(-50%);padding:11px 17px;border-radius:14px;background:rgba(16,24,54,.78);color:#fff;font-size:15px;line-height:1.45;text-align:center;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 #mAide.parti{opacity:0}
 #mManette{position:absolute;left:84px;top:calc(100% - env(safe-area-inset-bottom) - 88px);width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.65);opacity:.6;transition:opacity .2s;pointer-events:none}
 #mManette.on{opacity:1}
@@ -312,7 +336,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 <div id="lieux"></div>
 <div id="etiqHack" class="etiq lieu"><span>HACKER ZONE</span></div>
 <div id="animVote" class="fixe" hidden></div>
-<div id="marche" hidden><div class="mh"><button id="mSortir" type="button">LA CARTE</button><button id="mLieux" type="button" aria-expanded="false">ALLER VOIR</button><i></i><button id="mSon" type="button"></button><button id="mVue" type="button"></button></div><div id="mRepere"></div><div id="mDevant"></div><div id="mBulle"></div><div id="mListe" hidden></div><button id="mAction" type="button" hidden></button><button id="mSaut" type="button">SAUTER</button><div id="mFondu"></div><p id="mAide"><b>Touche le sol</b> pour y aller<br><span class="tel"><b>Pouce gauche</b> marcher · <b>droit</b> regarder</span><span class="pc"><b>ZQSD</b> marcher · <b>souris</b> regarder · <b>espace</b> sauter</span></p><div id="mManette"><i></i></div></div>
+<div id="marche" hidden><div class="mh"><button id="mSortir" type="button">LA CARTE</button><button id="mLieux" type="button" aria-expanded="false">ALLER VOIR</button><i></i><button id="mSon" type="button"></button><button id="mVue" type="button"></button></div><button id="mMission" type="button" hidden><b></b><span></span></button><div id="mSolide" hidden><span>Solidité de la Hacker Zone : 100 %</span><u><i></i></u></div><div id="mRepere"></div><div id="mDevant"></div><div id="mBulle"></div><div id="mListe" hidden></div><button id="mAction" type="button" hidden></button><button id="mTaper" type="button" hidden>TAPER</button><button id="mSaut" type="button">SAUTER</button><div id="mFiche" hidden></div><div id="mFondu"></div><p id="mAide"><b>Touche le sol</b> pour y aller<br><span class="tel"><b>Pouce gauche</b> marcher · <b>droit</b> regarder</span><span class="pc"><b>ZQSD</b> marcher · <b>souris</b> regarder · <b>espace</b> sauter</span></p><div id="mManette"><i></i></div></div>
 <div id="etiqCaisse" class="etiq"><span id="etiqCaisseTxt"></span></div>
 <div id="etiqCible" class="etiq"><span id="etiqCibleTxt"></span></div>
 <div id="etiqMaison" class="etiq"><span id="etiqMaisonTxt"></span></div>
@@ -1574,7 +1598,7 @@ if (lampesXZ.some(o => Math.hypot(o.x - x, o.z - z) < .35)) continue; let g = 0;
 if (!mieux) { const b = rueVers(mx, mz, 0); return placer(b < 0 ? p.i : b, mx, mz); }
 placer(mieux[0], mx, mz); const m = marche; m.x = mieux[1]; m.z = mieux[2]; m.pied = hSol(m.t, m.x, m.z); m.cap = m.face = Math.atan2(mx - m.x, mz - m.z);
 }
-function fondu(f) { const e = $('#mFondu'); e.classList.add('on'); setTimeout(() => { if (marche) f(); e.classList.remove('on'); toucheA = performance.now(); }, 260); }
+function fondu(f) { const e = $('#mFondu'); e.classList.add('on'); $('#mFiche').hidden = true; setTimeout(() => { if (marche) f(); e.classList.remove('on'); toucheA = performance.now(); }, 260); }
 function allerLieu(k) {
 const q = lieuxVille().find(o => o.k === k); if (!q || !marche || marche.trajet) return; $('#mListe').hidden = true;
 const ici = () => { if (k === 'maison') devantMaison(marche.h); else if (k === 'tour') placer(rueVers(A[centre].x, A[centre].z, 4), A[centre].x, A[centre].z);
@@ -1584,11 +1608,11 @@ const loin = marche.salle ? marche.dehors.hugo : marche.hugo; if ((k === 'hugo')
 }
 function entrer(h) {
 if (!places[h] || echMaison[h] < .5) return; zones.clear(); lieuxVus.clear(); marche = {h, jx: 0, jy: 0, pas: 0, bouge: false, annonce: 3, vx: 0, vz: 0, cours: 0, but: null, rx: 0, ry: 0, regardA: 0, veut: 0, vol: 0, choc: 0, geste: 0, yc: 0}; fleurT = -1; devantMaison(h);
-doigts.clear(); direct = false; elan.x = elan.y = 0; touches.clear(); manette.id = regard.id = null; choisirMaison(-1); pullH.color.set(couleurMaison(h)); matManche.color.copy(pullH.color); poserManette(); document.documentElement.classList.add('marche'); $('#marche').hidden = false; $('#mListe').hidden = true; $('#mAide').classList.remove('parti'); $('#mDevant').textContent = 'Bienvenue ' + ORDRE[h] + ' !'; majLieux(); clearTimeout(aideT); aideT = setTimeout(() => $('#mAide').classList.add('parti'), 9000);
+doigts.clear(); direct = false; elan.x = elan.y = 0; touches.clear(); manette.id = regard.id = null; choisirMaison(-1); pullH.color.set(couleurMaison(h)); matManche.color.copy(pullH.color); poserManette(); document.documentElement.classList.add('marche'); $('#marche').hidden = false; $('#mListe').hidden = true; $('#mAide').classList.remove('parti'); $('#mDevant').textContent = 'Bienvenue ' + ORDRE[h] + ' !'; majLieux(); entrerMissions(); clearTimeout(aideT); aideT = setTimeout(() => $('#mAide').classList.add('parti'), 9000);
 }
 function sortir() {
 if (!marche) return; if (marche.salle) { const d = marche.dehors; fermerPiece(); Object.assign(marche, d); } canot.visible = false; visite.centre.x = camC.x = marche.x; visite.centre.z = camC.z = marche.z; visite.H = marche.hugo ? 34 * echH : 24; H = 16; visite.suivre = 0;  // la carte reprend là où tu étais
-marche = null; heros.visible = false; choisirMaison(-1); document.documentElement.classList.remove('marche'); $('#marche').hidden = true; etat.mesurer = true;
+marche = null; heros.visible = false; $('#mFiche').hidden = true; choisirMaison(-1); document.documentElement.classList.remove('marche'); $('#marche').hidden = true; etat.mesurer = true;
 }
 let aideT = 0; const sauter = () => { if (marche && !marche.trajet) marche.veut = .14; };  // un appui un peu trop tôt compte quand même
 $('#vBalade').onclick = () => entrer(+$('#vBalade').dataset.h); $('#mSortir').onclick = sortir;
@@ -1605,7 +1629,7 @@ function poserManette() { const m = $('#mManette'); m.style.left = m.style.top =
 const finTouche = id => { if (id === manette.id) { manette.id = null; if (marche) marche.jx = marche.jy = 0; $('#mManette').classList.remove('on'); poserManette(); } if (id === regard.id) regard.id = null; };
 const zoneM = $('#marche'); let bout = null;
 zoneM.addEventListener('pointerdown', e => {
-if (!marche || e.target.closest('button')) return; if (e.isPrimary) { finTouche(manette.id); finTouche(regard.id); } try { zoneM.setPointerCapture(e.pointerId); } catch {}
+if (!marche || e.target.closest('button,#mFiche')) return; $('#mFiche').hidden = true; if (e.isPrimary) { finTouche(manette.id); finTouche(regard.id); } try { zoneM.setPointerCapture(e.pointerId); } catch {}
 $('#mListe').hidden = true; bout = {id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now()};
 const gauche = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2;
 if (gauche && manette.id === null) { Object.assign(manette, {id: e.pointerId, x: e.clientX, y: e.clientY}); const m = $('#mManette'); m.style.left = e.clientX + 'px'; m.style.top = e.clientY + 'px'; m.firstElementChild.style.transform = ''; }
@@ -1617,7 +1641,7 @@ if (e.pointerId === manette.id) { let dx = (e.clientX - manette.x) / 46, dy = (e
 else if (e.pointerId === regard.id) { marche.rx -= (e.clientX - regard.x) * .0062; marche.ry -= (e.clientY - regard.y) * .0045; regard.x = e.clientX; regard.y = e.clientY; }
 });
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) zoneM.addEventListener(t, e => { const court = t === 'pointerup' && bout && bout.id === e.pointerId && performance.now() - bout.t < 350; if (bout && bout.id === e.pointerId) bout = null; finTouche(e.pointerId); if (court && marche) toucher(e); });
-addEventListener('keydown', e => { if (!marche || e.target.matches && e.target.matches('input')) return; if (e.key === 'Escape') return sortir(); if (e.code === 'KeyE') return agir(); if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) sauter(); return; } if (/^(Arrow|Shift|Key[WASD]$)/.test(e.code)) { touches.add(e.code); e.preventDefault(); $('#mAide').classList.add('parti'); } });
+addEventListener('keydown', e => { if (!marche || e.target.matches && e.target.matches('input')) return; if (e.key === 'Escape') return sortir(); if (e.code === 'KeyE') return agir(); if (e.code === 'KeyF') return cogner(); if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) sauter(); return; } if (/^(Arrow|Shift|Key[WASD]$)/.test(e.code)) { touches.add(e.code); e.preventDefault(); $('#mAide').classList.add('parti'); } });
 zoneM.addEventListener('wheel', e => { e.preventDefault(); if (marche && Math.abs(e.deltaY) > 4 && vue1 === e.deltaY > 0) changerVue(e.deltaY < 0); }, {passive: false});
 addEventListener('keyup', e => touches.delete(e.code)); addEventListener('blur', () => { touches.clear(); finTouche(manette.id); finTouche(regard.id); });
 const vTete = new THREE.Vector3(), vVoisin = new THREE.Vector3(); let voisinP = -1;
@@ -1644,7 +1668,7 @@ const vit = (m.salle ? 1.7 : 2) + 1.3 * clamp(m.cours * 2 - 1), wx = vb ? vb[0] 
 const dx = m.vx * dt, dz = m.vz * dt, x0 = m.x, z0 = m.z, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .06)); if ((dx || dz) && !m.trajet) for (let k = 0; k < n; k++) GLISSE.some(a => { const k = Math.cos(a) / n, q = Math.sin(a) / n * Math.sign(k), e = Math.cos(a); return avancerVers((dx * k - dz * q) * e, (dz * k + dx * q) * e); });
 if (!m.trajet && dt > 0) { const r = Math.hypot(m.x - x0, m.z - z0) / dt, q = Math.hypot(m.vx, m.vz); if (q > .3 && r < q * .6) { m.vx = (m.x - x0) / dt; m.vz = (m.z - z0) / dt; m.cours = Math.min(m.cours, .4); } }
 if (!m.salle && !m.hugo && !m.trajet) { const ote = (q, r) => { if (q.b < 0 || q.a < 0) return; const a = A[q.a], b = A[q.b], u = Math.min(1, q.t), lx = b.x - a.x, lz = b.z - a.z, L = Math.hypot(lx, lz) || 1, x = m.x - (a.x + lx * u - lz / L * q.cote), z = m.z - (a.z + lz * u + lx / L * q.cote), d = Math.hypot(x, z); if (d < r && d > .001) avancerVers(x / d * Math.min(r - d, 3 * dt), z / d * Math.min(r - d, 3 * dt)); }; for (let k = 0; k < nVivants[0]; k++) ote(passants[k], .2); for (let k = 0; k < nVivants[1]; k++) ote(voitures[k], .3); for (const o of obst) { const x = m.x - o.x, z = m.z - o.z, d = Math.hypot(x, z); if (d < o.r && d > .001) avancerVers(x / d * (o.r - d), z / d * (o.r - d)); } }
-const va1 = m.trajet ? 0 : Math.hypot(m.vx, m.vz), allure = clamp(va1 / 2, 0, 1.5), marchant = va1 > .15; m.bouge = !!(m.salle || pousse || marchant || m.but || T('ArrowLeft') || T('ArrowRight')) || !m.auSol || m.geste > 0 || Math.abs(m.rx) > .001;
+const va1 = m.trajet ? 0 : Math.hypot(m.vx, m.vz), allure = clamp(va1 / 2, 0, 1.5), marchant = va1 > .15; m.bouge = !!(m.salle || pousse || marchant || m.but || T('ArrowLeft') || T('ArrowRight')) || !m.auSol || m.geste > 0 || m.coup > 0 || m.fente > 0 || Math.abs(m.rx) > .001;
 if (marchant) { let e = Math.atan2(m.vx, m.vz) - m.face; e = Math.atan2(Math.sin(e), Math.cos(e)); m.face += e * (1 - Math.exp(-14 * dt)); const p0 = Math.floor(m.pas / Math.PI); m.pas += va1 * dt * 5.2; if (m.auSol && Math.floor(m.pas / Math.PI) !== p0) { const rue = !m.salle && (m.hugo || enRue(A[m.t])); bruitPas(m.salle ? 420 : rue ? 1100 : 620, .05 + .04 * m.cours); if (m.cours > .8) poussiere(1); } }
 if (m.trajet) { naviguer(dt, temps); m.vy = 0; m.vx = m.vz = 0; }
 m.vol = m.auSol ? 0 : m.vol + dt; if (m.veut > 0) { m.veut -= dt; if (m.auSol || m.vol < .1 && m.vy <= 0) { m.vy = 2.5; m.auSol = false; m.vol = 1; m.veut = 0; bruitPas(700, .06); } } const chute = m.auSol ? 0 : -m.vy;
@@ -1658,21 +1682,21 @@ if (!vue1) for (let d = .15; d <= 1.75; d += .1) if (murCam(m.x - s * ct * d, hy
 m.recul = but < m.recul ? (vue1 ? lerp(m.recul, 0, 1 - Math.exp(-9 * dt)) : but) : lerp(m.recul, but, 1 - Math.exp(-5 * dt)); heros.visible = true; { const v = m.recul > .42; if (heros.userData.vu !== v) { heros.userData.vu = v; heros.traverse(o => { if (o.isMesh) { o.material.colorWrite = o.material.depthWrite = v; } }); } }  // par tes yeux, il ne reste que ton ombre
 { const b = Math.sin(m.pas) * m.bal, g = Math.sin(m.geste * Math.PI) * .07, r = .004 * Math.sin(temps * 1.7), sa = m.auSol ? 0 : .025; mD.position.set(.1, -.148 + r + sa + b * .006, -.2 + b * .03 - g); mG.position.set(-.1, -.148 - r + sa - b * .006, -.2 - b * .03); mD.rotation.set(.32 + g * 3, .12, 0); mG.rotation.set(.32, -.12, 0); }
 m.fov = lerp(m.fov || 0, clamp(m.cours * 2 - 1) * (CALME ? 0 : 5), 1 - Math.exp(-5 * dt)); camB.fov = (aspect < 1 ? 76 + 8 * pres1 : 58 + 6 * pres1) + m.fov; camB.aspect = aspect; { const lat = Math.cos(m.pas) * .007 * m.bal; camB.position.set(m.x - s * ct * m.recul - c * lat, hy - st * m.recul, m.z - c * ct * m.recul + s * lat); } camB.lookAt(camB.position.x + s * ct, camB.position.y + st, camB.position.z + c * ct); camB.updateProjectionMatrix(); camB.updateMatrixWorld();
-{ const ph = places[m.h], th = A[ph.i], e = $('#mRepere'), hx = th.x + ph.dx, hz = th.z + ph.dz; e.hidden = m.hugo || m.salle || m.trajet || Math.hypot(hx - m.x, hz - m.z) < 1.3; if (!e.hidden) { v3.set(hx, hautTuile(th) + HAUT_M[ph.type] * ph.ey + .15, hz).project(camB); const dos = v3.z > 1, x = dos ? -v3.x * 9 : v3.x, bord = Math.abs(x) > .8 || dos;
-const txt = bord ? (x < 0 ? '◀ TA MAISON' : 'TA MAISON ▶') : 'TA MAISON'; if (e.textContent !== txt) e.textContent = txt;
-const px = bord ? (x < 0 ? 70 : innerWidth - 70) : clamp((x + 1) / 2 * innerWidth, 70, innerWidth - 70), py = clamp((1 - (bord ? .35 : v3.y)) / 2 * innerHeight, 190, innerHeight * .7); e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-100%)'; } }
+{ const ph = places[m.h], th = A[ph.i], e = $('#mRepere'), cm = cibleM(), hx = cm ? cm[0] : th.x + ph.dx, hz = cm ? cm[2] : th.z + ph.dz, nomR = cm ? cm[3] : 'TA MAISON'; e.hidden = m.hugo || m.salle || m.trajet || Math.hypot(hx - m.x, hz - m.z) < 1.3; if (!e.hidden) { v3.set(hx, cm ? cm[1] : hautTuile(th) + HAUT_M[ph.type] * ph.ey + .15, hz).project(camB); const dos = v3.z > 1, x = dos ? -v3.x * 9 : v3.x, bord = Math.abs(x) > .8 || dos;
+const txt = bord ? (x < 0 ? '◀ ' + nomR : nomR + ' ▶') : nomR; if (e.textContent !== txt) e.textContent = txt;
+const px = bord ? (x < 0 ? 70 : innerWidth - 70) : clamp((x + 1) / 2 * innerWidth, 70, innerWidth - 70), py = clamp((1 - (bord ? .35 : v3.y)) / 2 * innerHeight, 200, innerHeight * .7); e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-100%)'; } }
 const posP = k => { const p = passants[k], a = A[p.a], b = A[p.b], u = Math.min(1, p.t), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; return vVoisin.set(a.x + dx * u - dz / l * p.cote, hRue(a, b, u) + .5, a.z + dz * u + dx / l * p.cote); };
-if (nImage % 10 === 0) { voisinP = -1; let bd = 1.5; if (!m.hugo && !m.salle && !m.trajet) for (let k = 0; k < nVivants[0]; k++) { if (passants[k].a < 0 || passants[k].b < 0 || habitant(k) === m.h) continue; const d = posP(k).distanceTo(vTete.set(m.x, m.pied + .5, m.z)); if (d < bd) { bd = d; voisinP = k; } } if (voisinP >= 0) { const t = ORDRE[habitant(voisinP)] + ' : ' + SALUTS[voisinP % SALUTS.length]; if ($('#mBulle').textContent !== t) $('#mBulle').textContent = t; } }
+if (nImage % 10 === 0) { voisinP = -1; let bd = 1.5; if (!m.hugo && !m.salle && !m.trajet) for (let k = 0; k < nVivants[0]; k++) { if (passants[k].a < 0 || passants[k].b < 0 || habitant(k) === m.h) continue; const d = posP(k).distanceTo(vTete.set(m.x, m.pied + .5, m.z)); if (d < bd) { bd = d; voisinP = k; } } if (voisinP >= 0) { const hv = habitant(voisinP); recruter(hv); const t = ORDRE[hv] + ' : ' + (recrues.has(hv) ? 'Je viens avec toi !' : SALUTS[voisinP % SALUTS.length]); if ($('#mBulle').textContent !== t) $('#mBulle').textContent = t; } }
 { const e = $('#mBulle'); let on = voisinP >= 0 && passants[voisinP].b >= 0; if (on) { posP(voisinP).project(camB); on = vVoisin.z < 1 && Math.abs(vVoisin.x) < .95 && Math.abs(vVoisin.y) < .8; if (on) { const w = e.offsetWidth / 2 + 8; e.style.transform = 'translate(' + clamp((vVoisin.x + 1) / 2 * innerWidth, w, innerWidth - w).toFixed(1) + 'px,' + ((1 - vVoisin.y) / 2 * innerHeight).toFixed(1) + 'px) translate(-50%,-100%)'; } } e.classList.toggle('on', on); }
 if (nImage % 6 === 0) {
 let t = ''; m.pres = null;
 if (m.trajet) t = 'PASSER LA TRAVERSÉE';
-else if (m.salle) { let bd = .95; for (const q of m.salle.objets) if (q.action) { const d = Math.hypot(q.o.position.x - m.x, q.o.position.z - m.z); if (d < bd) { bd = d; m.pres = q; } } t = m.pres ? m.pres.action : 'RESSORTIR'; }
+else if (m.salle) { let bd = .95; for (const q of m.salle.objets) if (q.action || actionM(q)) { const d = Math.hypot(q.o.position.x - m.x, q.o.position.z - m.z) * (actionM(q) ? .62 : 1); if (d < bd) { bd = d; m.pres = q; } } t = m.pres ? actionM(m.pres) || m.pres.action : 'RESSORTIR'; }
 else if (m.entree) t = m.entree.texte;
 const e = $('#mAction'); if (e.textContent !== t) e.textContent = t; e.hidden = !t;
 }
 if (m.trajet) return;
-if (m.salle) { const e = $('#mDevant'); if (e.textContent !== m.salle.nom) e.textContent = m.salle.nom; return; }
+if (m.salle) { const e = $('#mDevant'); if (m.annonce > 0) { m.annonce -= dt; return; } if (e.textContent !== m.salle.nom) e.textContent = m.salle.nom; return; }
 if (m.annonce > 0) m.annonce -= dt;
 if (nImage % 8 === 0) {  // où es-tu, et à qui est la maison devant toi ?
 let txt = ''; m.entree = null; const b = !m.hugo && (batDe(A[m.t]) || (v => v && batDe(v))(A[m.t].voisins.map(v => A[v]).find(v => batDe(v) && ((v.x - m.x) * Math.sin(m.cap) + (v.z - m.z) * Math.cos(m.cap)) > .7 * Math.hypot(v.x - m.x, v.z - m.z)))), dt0 = Math.hypot(m.x - A[centre].x, m.z - A[centre].z);
@@ -1763,13 +1787,13 @@ const e = panneau(2.6, .95, (x, w, h) => { const hu = Math.round(hugoDe(visite.j
 for (const x of [-2.6, 2.6]) { const r = new THREE.Group(); r.add(boite(.5, 1.3, 3.4, '#120c1c')); for (let y = 0; y < 4; y++) for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.012, .05, .34), luit(k % 3 ? 0xff2a44 : 0x7a1020)); b.position.set(-Math.sign(x) * .256, .25 + y * .28, -1.35 + k * .54); r.add(b); } p.objet(r, x, -.3, .5, 3.4, 1.3, 'LES CARTES DE HUGO', 'Il en branche de nouvelles toutes les 10 minutes.', '#e5233d', 'danger'); }
 const hugo = p.objet(bonhomme('#15121d', '#15121d', '#d9b295'), .62, .25, .2, .2, .5, 'HUGO', '« Qui t\'a laissé entrer ? » Il croit qu\'il va gagner. Votez, partagez : c\'est ce qui l\'arrête.', '#e5233d', 'danger'); hugo.children.slice(6, 8).forEach(o => o.material = luit(0xff2a44)); p.anime.push(() => { if (marche) hugo.rotation.y = Math.atan2(marche.x - hugo.position.x, marche.z - hugo.position.z); }); p.nom = 'Dans le labo de Hugo'; return p;
 }};
-function fermerPiece() { const m = marche; if (!m || !m.salle) return; scene.add(heros); scene.add(camB, mCible); m.but = null; m.salle.s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }); m.salle = null; choisirMaison(-1); }
+function fermerPiece() { const m = marche; if (!m || !m.salle) return; scene.add(heros); scene.add(camB, mCible, mEtin, mFente); m.but = null; m.salle.s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }); m.salle = null; choisirMaison(-1); }
 function entrerPiece(e) {
 const m = marche; m.geste = 1; m.dehors = {x: m.x, z: m.z, pied: m.pied, cap: m.cap, t: m.t, hugo: m.hugo}; fondu(() => { if (!marche) return; const p = PIECES[e.type](e.h); m.salle = p; m.but = null; m.vx = m.vz = 0; vibrer(12); p.s.add(heros); m.x = 0; m.z = p.D / 2 - .75; m.pied = 0; m.vy = 0; m.cap = m.face = Math.PI; m.tete = -.2; m.recul = 1.2; choisirMaison(-1); });
 }
 const ressortir = () => fondu(() => { const m = marche; if (!m || !m.salle) return; fermerPiece(); Object.assign(m, m.dehors, {vy: 0, cap: m.dehors.cap + Math.PI, face: m.dehors.cap + Math.PI, tete: -.16, recul: .4}); });
 const solPiece = (x, z) => { const p = marche.salle; if (Math.abs(x) > p.W / 2 - .06 || Math.abs(z) > p.D / 2 - .06) return NaN; let y = 0; for (const [a, b, c, d, h] of p.murs) if (x > a && x < c && z > b && z < d && h > y) y = h; return y > 1.4 ? NaN : y; };
-function utiliser(q) { marche.geste = 1; vibrer(8); if (q.faire) q.faire(q); montrerInfo(q.nom, q.info, q.coul, q.picto, null, q.bouton || null); }
+function utiliser(q) { marche.geste = 1; vibrer(8); if (q.faire) q.faire(q); objetM(q); montrerInfo(q.nom, q.info, q.coul, q.picto, null, q.bouton || null); }
 function toucherPiece() { const hs = lanceur.intersectObjects(marche.salle.g.children, true), h = hs.find(o => { for (let p = o.object; p; p = p.parent) if (p.userData.objet) return true; return false; }); if (!h || hs[0].point.y < .03) return hs[0] && hs[0].point.y < .03 ? allerA(hs[0].point) : choisirMaison(-1); let p = h.object; while (!p.userData.objet) p = p.parent; utiliser(p.userData.objet); }
 const canot = new THREE.Group(); canot.add(boite(.62, .06, 1.35, '#3b4350', 0, .02), boite(.62, .16, .16, '#ff7a1a', 0, .05, .66), boite(.16, .16, 1.35, '#ff7a1a', -.32, .05), boite(.16, .16, 1.35, '#ff7a1a', .32, .05), boite(.18, .3, .16, '#1b2238', 0, .05, -.72)); fondre(canot);
 { const e = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.3, 0, -.7, -1.1, 0, -3.4, -.35, 0, -3, .3, 0, -.7, .35, 0, -3, 1.1, 0, -3.4]), 3)), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false})); e.position.y = .03; canot.add(e); } canot.visible = false; scene.add(canot);
@@ -1778,7 +1802,7 @@ const surMer = (t, u) => { const w = t.aller ? u : 1 - u, d = lerp(t.r0, t.r1, w
 function traverser(aller, fin) {
 const m = marche, r0 = rayonDe(rVisF) + 1.6, k = -Math.SQRT1_2; m.trajet = {u: 0, aller, r0, r1: distHugo(rVisF) - 3.5 * echH, cote: COTE * 10.5 * echH, k, fin}; m.hugo = false; m.cap = m.face = aller ? Math.atan2(k, k) : Math.atan2(-k, -k); m.tete = -.12; m.recul = 1.4; m.pied = ETAT.mer; $('#mAide').classList.add('parti'); $('#mDevant').textContent = aller ? 'Cap sur la Hacker Zone' : 'Retour en ville';
 }
-function finTrajet() { const m = marche, t = m && m.trajet; if (!t || t.ferme) return; t.ferme = true; fondu(() => { if (!marche) return; m.trajet = null; canot.visible = false; t.fin(); }); }
+function finTrajet() { const m = marche, t = m && m.trajet; if (!t || t.ferme) return; t.ferme = true; fondu(() => { if (!marche) return; m.trajet = null; m.annonce = 0; canot.visible = false; t.fin(); }); }
 function naviguer(dt, temps) {
 const m = marche, t = m.trajet; t.u = Math.min(1, t.u + dt / 6.5); const u = t.u * t.u * (3 - 2 * t.u), [x, z] = surMer(t, u), [x2, z2] = surMer(t, Math.min(1, u + .02)); m.x = x; m.z = z; if (u < .97) { m.face = Math.atan2(x2 - x, z2 - z); }
 { const g = groupeHugo.position, c = t.aller ? Math.atan2(g.x - x, g.z - z) : Math.atan2(-x, -z), e = c - (t.vers ?? c); m.cap += Math.atan2(Math.sin(e), Math.cos(e)); t.vers = c; } const y = ETAT.mer + .06 + Math.sin(temps * 5) * .025; m.pied = y + .06; m.bouge = true; m.auSol = true;
@@ -1946,7 +1970,7 @@ else { c.z.visible = false; const v = (u - .8) / .2, bx = 4.95 * Math.cos(c.hall
 }); }
 vapeursHugo.forEach(s => { const p = (s.userData.p + temps * .12) % 1; s.position.set(s.userData.x + Math.sin(p * 7) * .3, 2.2 + p * 3.2, s.userData.z); const e = .7 + p * 2; s.scale.set(e, e, 1); s.material.opacity = (1 - p) * .5 * monteB; });
 if (marche) { marcher(dt, temps); visite.centre.x = camC.x = marche.x; visite.centre.z = camC.z = marche.z; visite.H = H = 16; visite.suivre = 0; }
-if (marche || ciel.visible || scene.fog.near < 1e4) decorBalade(dt, temps);
+if (marche || ciel.visible || scene.fog.near < 1e4) { decorBalade(dt, temps); vivreMissions(dt, temps); }
 if (!doigts.size && !marche && (elan.x || elan.y)) { glisserDe(elan.x * dt * 1000, elan.y * dt * 1000); const f = Math.exp(-5.5 * dt); elan.x *= f; elan.y *= f; if (Math.hypot(elan.x, elan.y) < .02) elan.x = elan.y = 0; }
 if (visite.H == null) { visite.centre.x = visite.centre.z = -distHugo(rVisF) / Math.SQRT2 * .44; visite.H = bornerH(vueEntiere()); visite.suivre = temps + 2.5; }
 else if (visite.suivre > temps && !doigts.size && !pv) { visite.centre.x = visite.centre.z = -distHugo(rVisF) / Math.SQRT2 * .44; visite.H = bornerH(vueEntiere()); }  // l'île grandit : la vue la suit
@@ -2002,7 +2026,7 @@ const repos = now - toucheA, bouge = repos < 1200 || marche && marche.bouge || e
 if (now - dessinA < (bouge ? 1000 / 60 : repos < 30000 ? 1000 / 30 : 50) - 4) return;
 dessinA = now; vientDeDessiner = true; image(now);
 }
-if (/[?&]test/.test(location.search)) window.__ville = {allerA, voieLibre, hSol, voitures, rendu, image, entrer, sortir, libre, allerLieu, zoneHugo, zoneBat, solEn, sauter, heros, entrerPiece, surMer, navires, cargo, agir, ressortir, camB, groupeHugo_: groupeHugo, ruesV, voisinsRue, hautTuile, maisonsDe, get marche() { return marche; }, get camC() { return camC; }, places, echMaison, scene, cam, heure: () => ambiance, visite, BATS, A, groupeHugo};
+if (/[?&]test/.test(location.search)) window.__ville = {cogner: () => cogner(), finir, courante: () => courante(), ouvrirFiche, utiliser, equipe: () => equipe, allerA, voieLibre, hSol, voitures, rendu, image, entrer, sortir, libre, allerLieu, zoneHugo, zoneBat, solEn, sauter, heros, entrerPiece, surMer, navires, cargo, agir, ressortir, camB, groupeHugo_: groupeHugo, ruesV, voisinsRue, hautTuile, maisonsDe, get marche() { return marche; }, get camC() { return camC; }, places, echMaison, scene, cam, heure: () => ambiance, visite, BATS, A, groupeHugo};
 const tris = [], champT = new THREE.Frustum(), matT = new THREE.Matrix4(), spT = new THREE.Sphere(), cleT = new Float32Array(33);
 function trier(maitre, geos, {mats = [], rayon = 1, extra = null, plafond = 340} = {}) {
 const max = maitre.instanceMatrix.count, vues = [];
@@ -2203,6 +2227,102 @@ function versBut(dt, vitesse) {
 const m = marche, b = m.but; if (b.via.length) { if (nImage % 6 === 0) while (b.via.length && voieLibre(m.x, m.z, (b.via[1] || b).x, (b.via[1] || b).z)) b.via.shift(); if (b.via.length && Math.hypot(b.via[0].x - m.x, b.via[0].z - m.z) < .25) b.via.shift(); }
 const q = b.via[0] || b, x = q.x - m.x, z = q.z - m.z, d = Math.hypot(x, z); b.bloc = vitesse < .35 ? b.bloc + dt : 0; if (!b.via.length && d < .16 || b.bloc > .6) { m.but = null; return null; }
 if (regard.id === null && d > .3) { const e = Math.atan2(x, z) - m.cap; m.cap += Math.atan2(Math.sin(e), Math.cos(e)) * (1 - Math.exp(-3.2 * dt)); } return [x / d, z / d];
+}
+const LIENS = (BULLETIN && BULLETIN.liens) || {}, foule = () => D[Math.round(visite.jF)].habitants.length > 20;
+const MISSIONS = [
+{id: 'masse', nom: 'Prends ta masse', info: 'Elle est dans ton coffre, chez toi. Entre et ouvre-le.', lieu: 'maison', bravo: 'Tu as ta masse !'},
+{id: 'foin', nom: 'Entraîne-toi sur le foin', info: 'Tape 5 fois sur le foin, dans la grange.', lieu: 'ferme', n: 5, bravo: 'Tu tapes fort !'},
+{id: 'instagram', reseau: 'instagram', nom: 'Like sur Instagram', info: 'Like la dernière vidéo. Les voisins sauront que tu prépares un coup.', bravo: 'Les voisins te connaissent !'},
+{id: 'voisins', nom: 'Recrute 5 voisins', info: 'Approche-toi des gens dans la rue. Ils viendront taper avec toi.', n: 5, bravo: 'Ton équipe est prête !'},
+{id: 'casque', nom: 'Trouve un casque', info: 'Demande au médecin, dans l\'hôpital.', lieu: 'hopital', bravo: 'Tu as ton casque !'},
+{id: 'youtube', reseau: 'youtube', nom: 'Abonne-toi sur YouTube', info: 'La ville grandit avec ses abonnés. Le technicien allume alors son chargeur.', bravo: 'Le chargeur est allumé !'},
+{id: 'charge', nom: 'Charge ta masse', info: 'Le technicien t\'attend dans la ferme de minage.', lieu: 'minage', bravo: 'Ta masse est électrique !'},
+{id: 'tiktok', reseau: 'tiktok', nom: 'Partage sur TikTok', info: 'Partage une vidéo de la ville. Hugo doit savoir que vous êtes nombreux.', bravo: 'Hugo a peur. Un peu.'},
+{id: 'plan', nom: 'Vole le plan de Hugo', info: 'Prends le bateau, puis entre dans son labo. Le plan est au mur.', lieu: 'hugo', bravo: 'Tu as son plan !'},
+{id: 'assaut', nom: 'Casse la Hacker Zone', info: 'Tape sur les murs, les machines, tout. 25 coups.', lieu: 'hugo', n: 25, bravo: 'Rien n\'a bougé !'}];
+const ACTIONS = {'LE MÉDECIN': ['casque', 'DEMANDER UN CASQUE'], 'LE TECHNICIEN': ['charge', 'CHARGER TA MASSE'], 'LE PLAN DE HUGO': ['plan', 'VOLER LE PLAN']};
+const PIQUES = ['C\'est tout ?', 'Mon mur se répare tout seul.', 'Tu vas abîmer ta masse.', '0 dégât. J\'ai compté.', 'Tu veux un café ?', 'Reviens avec toute la ville.'];
+let mFaites = new Set(), mListeM = [], mCompte = 0, mClic = 0, mBravo = 0, coupsH = 0; const recrues = new Set();
+const cleM = () => 'ville-missions:' + norm(ORDRE[marche.h]), courante = () => mListeM.find(q => !mFaites.has(q.id)) || null, estM = id => { const q = courante(); return !!q && q.id === id; }, aFait = id => mFaites.has(id);
+const actionM = q => { const x = ACTIONS[q.nom]; return x && estM(x[0]) ? x[1] : ''; };
+const faireMasse = devant => { const g = new THREE.Group(), l = (c, o = {}) => { const m = new THREE.MeshLambertMaterial({color: c, ...o}); if (devant) m.onBeforeCompile = mG.children[0].material.onBeforeCompile; return m; }, manche = new THREE.Mesh(new THREE.BoxGeometry(.016, .2, .016), l(0x8a5a35)), tete = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .11), l(0x6b7690)), bande = new THREE.Mesh(new THREE.BoxGeometry(.066, .066, .03), l(0xf7931a)); manche.position.y = .07; tete.position.y = bande.position.y = .17; g.add(manche, tete, bande); g.userData = {tete, bande}; g.visible = false; return g; };
+const masse1 = faireMasse(true), masse2 = faireMasse(false); masse1.position.set(.004, .01, -.02); masse1.scale.set(.62, .68, .5); masse1.rotation.set(-.35, 0, -.22); mD.add(masse1); masse2.position.set(0, -.14, .03); masse2.rotation.x = 1.35; bD.add(masse2);
+const casque = new THREE.Mesh(new THREE.BoxGeometry(.14, .06, .14), new THREE.MeshLambertMaterial({color: 0xffffff})); casque.position.y = .425; casque.visible = false; heros.add(casque);
+const NET = 16, mEtin = new THREE.InstancedMesh(new THREE.BoxGeometry(.022, .022, .022), new THREE.MeshBasicMaterial({color: 0xffffff, fog: false}), NET), etins = Array.from({length: NET}, () => ({v: 0, p: new THREE.Vector3(), d: new THREE.Vector3()})); mEtin.frustumCulled = false; mEtin.visible = false; scene.add(mEtin);
+const mFente = new THREE.Mesh(new THREE.PlaneGeometry(.42, .42), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, map: texCanvas(128, 128, g => { for (const [c, w] of [['#ffb020', 9], ['#0b0710', 5]]) { g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; for (let k = 0; k < 7; k++) { let an = k * .9, x = 64, y = 64; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 4; j++) { an += (hasardN(k * 7 + j) - .5) * 1.3; const r = 9 + hasardN(k + j * 5) * 8; x += Math.cos(an) * r; y += Math.sin(an) * r; g.lineTo(x, y); } g.stroke(); } } })})); mFente.visible = false; scene.add(mFente);
+const equipe = ['#e83e8c', '#3d7fd6', '#2fa7a0', '#f2b632', '#8a55c9'].map((c, k) => { const g = bonhomme(c, '#ffffff'), b = new THREE.Group(); b.add(boite(.016, .2, .016, '#8a5a35'), boite(.06, .06, .11, '#6b7690', 0, .17)); b.position.set(.1, .2, .06); g.add(b); g.userData.bras = b; g.visible = false; g.userData.ph = k * 1.3; scene.add(g); return g; });
+function placerEquipe() {
+const m = marche, r = zoneHugo(), c = Math.atan2(r.cx - r.x, r.cz - r.z); let n = 0; const y0 = lire(r, r.x, r.z);
+for (let k = 0; k < 90 && n < equipe.length; k++) { const an = c + (k % 2 ? 1 : -1) * (.2 + hasardN(k) * (.3 + k * .012)), d = .9 + hasardN(k + 40) * 1.3, x = r.x + Math.sin(an) * d, z = r.z + Math.cos(an) * d, y = lire(r, x, z); if (isNaN(y) || Math.abs(y - y0) > .3 || [.25, .5, .75].some(u => isNaN(lire(r, lerp(r.x, x, u), lerp(r.z, z, u)))) || isNaN(lire(r, x + .12, z)) || isNaN(lire(r, x - .12, z)) || equipe.slice(0, n).some(e => Math.hypot(e.position.x - x, e.position.z - z) < .4)) continue; const e = equipe[n++]; e.position.set(x, y, z); e.userData.y = y; e.rotation.y = Math.atan2(r.cx - x, r.cz - z); }
+equipe.n = n; equipe.pour = m;
+}
+function majMission() {
+const q = courante(), e = $('#mMission'); if (!marche) return; e.hidden = !mListeM.length; const n = mListeM.length, k = mListeM.indexOf(q);
+if (mBravo <= 0) { e.classList.remove('ok'); e.firstElementChild.textContent = q ? q.nom : 'Missions finies'; e.lastElementChild.textContent = q ? (q.n ? mCompte + '/' + q.n : 'Mission ' + (k + 1) + '/' + n) : n + '/' + n; }
+$('#mSolide').hidden = !(q && q.id === 'assaut' && marche.hugo);
+masse1.visible = masse2.visible = aFait('masse'); for (const g of [masse1, masse2]) { g.userData.tete.visible = g.userData.bande.visible = !aFait('assaut'); g.userData.bande.material.emissive.set(aFait('charge') ? 0xffa020 : 0); g.userData.tete.material.color.set(aFait('charge') ? 0x7fc4ff : 0x6b7690); g.userData.tete.material.emissive.set(aFait('charge') ? 0x1c4a80 : 0); } casque.visible = aFait('casque');
+}
+function finir(id) {
+const q = courante(); if (!q || q.id !== id) return; mFaites.add(id); mCompte = 0; mClic = 0; try { localStorage.setItem(cleM(), JSON.stringify([...mFaites])); } catch {}
+mBravo = 2.4; const e = $('#mMission'); e.classList.add('ok'); e.firstElementChild.textContent = '✓ ' + q.bravo; e.lastElementChild.textContent = ''; vibrer([15, 40, 25]); tinter(); majMission(); if (id === 'assaut') setTimeout(() => marche && ouvrirFiche(true), 1100); else if (!$('#mFiche').hidden) ouvrirFiche();
+}
+const compter = id => { const q = courante(); if (!q || q.id !== id) return; if (++mCompte >= q.n) finir(id); else majMission(); };
+function ouvrirFiche(bilan) {
+const f = $('#mFiche'), q = courante(), b = (txt, faire, cl) => { const e = el('button', cl, txt); e.type = 'button'; e.onclick = faire; return e; }, haut = el('div', 'mfh'), fermer = () => { f.hidden = true; }; $('#mListe').hidden = true; choisirMaison(-1); f.replaceChildren();
+if (bilan === true || !q) {
+haut.append(el('h2', null, 'RIEN N\'A BOUGÉ'), el('p', null, (coupsH > 1 ? nf(coupsH) + ' coups' : 'Tes coups') + ', 0 dégât. Ta masse est cassée. Une masse ne suffit pas contre Hugo. Ce qui l\'arrête, c\'est le choix de toute la ville.'));
+if (BULLETIN && !voteFini()) haut.append(b('VOTER POUR LA SUITE', () => { fermer(); sortir(); allerVoter(); }, 'go')); haut.append(b('CONTINUER LA BALADE', fermer, 'non'));
+} else {
+haut.append(el('h2', null, q.nom), el('p', null, q.info));
+if (q.reseau) {
+const l = el('a', 'go', 'OUVRIR ' + RESEAUX[q.reseau].nom.toUpperCase()); l.href = LIENS[q.reseau]; l.target = '_blank'; l.rel = 'noopener'; l.style.background = q.reseau === 'tiktok' ? '#14141c' : RESEAUX[q.reseau].coul; l.style.color = '#fff';
+const fait = b('C\'EST FAIT', () => finir(q.id), 'non'); fait.hidden = !mClic; l.onclick = () => { mClic = performance.now(); setTimeout(() => { fait.hidden = false; }, 1500); }; haut.append(l, fait);
+} else if (q.lieu && !(q.id === 'assaut' && marche.hugo && !marche.salle)) haut.append(b('Y ALLER', () => { fermer(); allerLieu(q.lieu); }, 'go')); else haut.append(b('C\'EST PARTI', fermer, 'go'));
+}
+const l = el('ol'); mListeM.forEach(x => { const f = aFait(x.id), i = el('li', f ? 'fait' : x === q ? 'la' : '', x.nom); i.append(el('i', null, f ? '✓' : x === q ? 'maintenant' : 'bloquée')); l.append(i); });
+const x = b('✕', fermer, 'x'); x.setAttribute('aria-label', 'Fermer les missions'); f.append(x, haut, l); f.hidden = false;
+}
+$('#mMission').onclick = () => { if ($('#mFiche').hidden) ouvrirFiche(); else $('#mFiche').hidden = true; };
+$('#mFiche').addEventListener('wheel', e => e.stopPropagation());
+document.addEventListener('visibilitychange', () => { const q = marche && courante(); if (!document.hidden && q && q.reseau && mClic && performance.now() - mClic > 3000) finir(q.id); });
+function entrerMissions() {
+const la = new Set(lieuxVille().map(q => q.k)); mListeM = MISSIONS.filter(q => q.reseau ? LIENS[q.reseau] : q.id === 'voisins' ? foule() : la.has(q.lieu)); mFaites = new Set(); mCompte = mBravo = mClic = coupsH = 0; recrues.clear(); equipe.pour = null;
+try { mFaites = new Set(JSON.parse(localStorage.getItem(cleM()) || '[]')); } catch {} $('#mFiche').hidden = true; majMission();
+}
+function objetM(q) { if (q.nom === 'TON COFFRE' && /^FERMER/.test(q.action)) finir('masse'); const x = ACTIONS[q.nom]; if (x) finir(x[0]); }
+const cibleM = () => { const q = courante(), k = q && q.lieu; if (!k || k === 'maison') return null; if (k === 'tour') return [A[centre].x, 3, A[centre].z, 'LA TOUR']; if (k === 'hugo') return [groupeHugo.position.x, 5 * echH, groupeHugo.position.z, 'HACKER ZONE']; const b = BATS.find(b => b.type === k); return b ? [b.g.position.x, b.g.position.y + 1.6, b.g.position.z, {ferme: 'LA GRANGE', hopital: 'L\'HÔPITAL', minage: 'LE MINAGE'}[k] || 'ICI'] : null; };
+function recruter(h) { if (!estM('voisins') || recrues.has(h)) return; recrues.add(h); compter('voisins'); }
+const peutTaper = () => { const m = marche; return !!m && !m.trajet && (m.hugo || !!m.salle && (m.dehors.hugo || estM('foin') && m.salle.nom === 'Dans la grange')); };
+const cogner = () => { const m = marche; if (!peutTaper() || m.coup > .3) return; m.coup = 1; m.tape = true; bruitPas(1500, .05); };
+$('#mTaper').addEventListener('pointerdown', e => { e.preventDefault(); cogner(); toucheA = performance.now(); }); $('#mTaper').onclick = e => { if (!e.detail) cogner(); };
+function tinter() { if (!sonOn || !audio) return; const t = audio.currentTime; [660, 880, 1320].forEach((f, k) => { const o = audio.createOscillator(), g = audio.createGain(), t0 = t + k * .09; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(.06, t0 + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + .35); o.connect(g); g.connect(audio.maitre); o.start(t0); o.stop(t0 + .36); }); }
+function clong(mou) { bruitPas(mou ? 380 : 2100, mou ? .2 : .12); if (mou || !sonOn || !audio) return; const t = audio.currentTime; for (const f of [310, 743, 1187]) { const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = f * (.97 + Math.random() * .06); g.gain.setValueAtTime(.022, t); g.gain.exponentialRampToValueAtTime(.0005, t + .45); o.connect(g); g.connect(audio.maitre); o.start(t); o.stop(t + .46); } }
+const vCoup = new THREE.Vector3(), nCoup = new THREE.Vector3(), JAUNE = C('#ffd76a'), PAILLE = C('#e8c04e'), BLEU = C('#8fdcff');
+function viser(loin, angles) {
+const m = marche; for (const t of angles) { vCoup.set(m.x, m.yc + OEIL, m.z); lanceur.set(vCoup, nCoup.set(Math.sin(m.cap) * Math.cos(t), Math.sin(t), Math.cos(m.cap) * Math.cos(t))); lanceur.far = loin; lanceur.camera = camB; const h = lanceur.intersectObject(m.salle ? m.salle.g : groupeHugo, true).find(h => !h.object.isSprite && h.face && (nCoup.copy(h.face.normal).transformDirection(h.object.matrixWorld).y < .7 || m.salle) && visible(h.object) && h.object.material.blending !== THREE.AdditiveBlending); lanceur.far = Infinity; if (h) return h; } return null;
+}
+const devant = () => viser(marche.salle ? 1.2 : 1.8, [marche.tete, .4, .8, 1.15, -.15, -.7]);
+function impact() {
+const m = marche, hit = devant();
+if (!hit) { const h = !m.salle && viser(12, [0, .15, .4]); if (h) { m.but = {x: h.point.x, y: m.pied, z: h.point.z, via: [], bloc: 0}; m.charge = true; } else { $('#mDevant').textContent = 'Tourne-toi vers un mur'; m.annonce = 1.2; } return; }  // trop loin : on court jusqu'au mur, puis on tape
+let o = hit.object; while (o && !o.userData.objet) o = o.parent; const nom = o ? o.userData.objet.nom : '', foin = nom === 'LE FOIN', dansH = m.hugo || m.dehors && m.salle && m.dehors.hugo;
+nCoup.copy(hit.face.normal).transformDirection(hit.object.matrixWorld); if (nCoup.dot(lanceur.ray.direction) > 0) nCoup.negate(); const coul = foin ? PAILLE : aFait('charge') ? BLEU : JAUNE;
+etins.forEach((e, k) => { e.v = 1; e.p.copy(hit.point); e.d.set(Math.random() - .5, Math.random() * .9, Math.random() - .5).multiplyScalar(1.5).addScaledVector(nCoup, .9); mEtin.setColorAt(k, coul); }); mEtin.instanceColor.needsUpdate = true; clong(foin); vibrer(foin ? 10 : 22); m.secoue = foin ? .3 : 1;
+if (!foin) { mFente.position.copy(hit.point).addScaledVector(nCoup, .012); mFente.lookAt(vCoup.copy(mFente.position).add(nCoup)); mFente.rotateZ(Math.random() * 6); m.fente = 1; }
+if (foin) return compter('foin'); if (!dansH) return; coupsH++;
+{ const e = $('#mSolide i'); e.style.transition = 'none'; e.style.width = (88 + Math.random() * 6) + '%'; void e.offsetWidth; e.style.transition = 'width .7s .15s'; e.style.width = '100%'; }  // la barre baisse, puis remonte toujours à 100 %
+if (nom === 'HUGO') { $('#mDevant').textContent = 'Hugo : « Raté. Je suis un hologramme. »'; m.annonce = 2.4; } else if (coupsH % 4 === 1) { $('#mDevant').textContent = 'Hugo : « ' + PIQUES[(coupsH >> 2) % PIQUES.length] + ' »'; m.annonce = 2.4; }
+if (coupsH === 10) sirene(); if (coupsH % 9 === 0 && !m.salle) prochainEclair = 0; compter('assaut');
+}
+function vivreMissions(dt, temps) {
+const m = marche; if (!m) { mEtin.visible = mFente.visible = false; equipe.forEach(e => { e.visible = false; }); return; } const sc = m.salle ? m.salle.s : scene; if (mEtin.parent !== sc) sc.add(mEtin, mFente);
+if (mBravo > 0) { mBravo -= dt; if (mBravo <= 0) majMission(); } if (nImage % 8 === 0) { const t = peutTaper(); if ($('#mTaper').hidden === t) { $('#mTaper').hidden = !t; majMission(); } }
+if (m.charge && nImage % 5 === 0) { if (devant()) { m.charge = false; m.but = null; cogner(); } else if (!m.but) m.charge = false; }
+if (m.coup > 0) { m.coup = Math.max(0, m.coup - dt * 3); if (m.tape && m.coup < .55) { m.tape = false; impact(); } const u = 1 - m.coup, r = u < .3 ? u / .3 * .75 : u < .45 ? lerp(.75, -1.05, (u - .3) / .15) : lerp(-1.05, 0, (u - .45) / .55); mD.rotation.x += r; mD.position.z -= r < 0 ? -r * .07 : 0; mD.position.x -= .05 * Math.sin(u * Math.PI); bD.rotation.x = -1.4 - r * 1.3; }
+m.secoue = Math.max(0, (m.secoue || 0) - dt * 5); if (m.secoue > 0 && !CALME) { camB.position.x += (Math.random() - .5) * .018 * m.secoue; camB.position.y += (Math.random() - .5) * .022 * m.secoue; camB.updateMatrixWorld(); }
+mEtin.visible = etins[0].v > 0; if (mEtin.visible) { etins.forEach((e, k) => { e.v = Math.max(0, e.v - dt * 2.2); e.d.y -= 4 * dt; e.p.addScaledVector(e.d, dt); mEtin.setMatrixAt(k, m4.compose(e.p, q0, s3.setScalar(e.v))); }); mEtin.instanceMatrix.needsUpdate = true; }
+m.fente = Math.max(0, (m.fente || 0) - dt * .9); mFente.visible = m.fente > 0; mFente.material.opacity = Math.min(1, m.fente * 2); mFente.scale.setScalar(.35 + .65 * Math.min(1, m.fente * 1.6));
+const la = m.hugo && !m.salle && aFait('voisins'); if (la && equipe.pour !== m) placerEquipe(); equipe.forEach((e, k) => { e.visible = !!la && k < equipe.n; if (e.visible) { const w = temps * 5 + e.userData.ph, c = Math.sin(w); e.userData.bras.rotation.x = .5 + c * .9; e.position.y = e.userData.y + Math.max(0, c) * .03; } });
 }
 jumeler(); requestAnimationFrame(boucle);
 }
