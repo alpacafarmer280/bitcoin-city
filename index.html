@@ -137,22 +137,24 @@ html.marche .bas{width:100%;max-width:440px;margin-inline:auto}
 html.grand .bas{width:100%;max-width:440px;margin-inline:auto}
 /* la balade */
 #marche{position:fixed;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-#marche .mh{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;justify-content:space-between;align-items:center;gap:10px}
-#marche .mh p{min-width:0;padding:9px 13px;border-radius:12px;background:var(--papier);box-shadow:var(--ombre);font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#marche .mh b{font:400 16px/1 var(--titre)}
-#mSortir{flex:none;min-height:44px;padding:0 17px;border-radius:12px;background:var(--encre);color:#fff;font:400 16px/1 var(--titre);letter-spacing:.3px}
-#mDevant{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 122px);transform:translateX(-50%);padding:7px 13px;border-radius:10px;background:rgba(16,24,54,.78);color:#fff;font:400 17px/1.15 var(--titre);white-space:nowrap}
+#marche .mh{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;align-items:center;gap:8px}
+#marche .mh>i{flex:1}
+#marche .mh button{flex:none;min-height:46px;padding:0 15px;border-radius:13px;background:var(--papier);color:#1b2238;box-shadow:var(--ombre);font:400 16px/1 var(--titre);letter-spacing:.3px}
+#marche .mh #mSortir{background:var(--encre);color:#fff}
+#marche .mh #mLieux{background:var(--orange)}
+#marche .mh #mSon,#marche .mh #mVue{width:46px;padding:0;display:grid;place-items:center}
+#marche .mh .ic{width:23px;height:23px}
+#marche .mh button:active,#mAction:active{transform:scale(.96)}
+#mDevant{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);padding:7px 13px;border-radius:10px;background:rgba(16,24,54,.78);color:#fff;font:400 17px/1.15 var(--titre);white-space:nowrap}
 #mRepere{position:absolute;left:0;top:0;padding:6px 11px;border-radius:9px;background:var(--orange);color:#1b2238;font:400 14px/1.1 var(--titre);white-space:nowrap;box-shadow:var(--ombre);pointer-events:none}
 #mDevant:empty{display:none}
-#marche .mb{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 66px);display:flex;gap:8px}
-#marche .mb button{min-height:44px;padding:0 13px;border-radius:12px;background:var(--papier);box-shadow:var(--ombre);font:400 14px/1 var(--titre);letter-spacing:.3px}
-#marche .mb #mLieux{background:var(--orange);color:#1b2238}
-#mListe{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 118px);width:min(270px,calc(100% - 24px));display:grid;gap:6px;padding:8px;border-radius:16px;background:var(--papier);box-shadow:var(--ombre);z-index:2}
+#mListe{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 68px);width:min(270px,calc(100% - 24px));display:grid;gap:6px;padding:8px;border-radius:16px;background:var(--papier);box-shadow:var(--ombre);z-index:2}
 #mListe button{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;background:#f0e4cb;font:400 16px/1 var(--titre);text-align:left}
 #mListe .rouge{background:var(--nuit);color:#ff5268}
 #mListe i{font:600 12px/1 var(--texte);opacity:.75}
-#mAction{position:absolute;left:18px;right:118px;bottom:calc(env(safe-area-inset-bottom) + 50px);min-height:54px;max-width:300px;margin-left:auto;padding:0 14px;border-radius:16px;background:var(--orange);color:#1b2238;box-shadow:var(--ombre);font:400 18px/1.1 var(--titre)}
-html:has(#vCarte:not([hidden])) #mAction{bottom:calc(env(safe-area-inset-bottom) + 188px)}
+#mAction{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 132px);min-height:56px;max-width:calc(100% - 36px);padding:0 20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:16px;background:var(--orange);color:#1b2238;box-shadow:var(--ombre);font:400 18px/1.1 var(--titre)}
+html:has(#vCarte:not([hidden])) #mAction{bottom:calc(env(safe-area-inset-bottom) + 270px)}
+html:has(#vCarte:not([hidden])) #mManette:not(.on){opacity:0}
 #mSaut{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:84px;height:84px;border-radius:50%;background:var(--papier);box-shadow:var(--ombre);font:400 15px/1 var(--titre);touch-action:none}
 html:has(#vCarte:not([hidden])) #mSaut{bottom:calc(env(safe-area-inset-bottom) + 172px)}
 #mSaut:active{transform:scale(.94)}
@@ -160,12 +162,13 @@ html:has(#vCarte:not([hidden])) #mSaut{bottom:calc(env(safe-area-inset-bottom) +
 #mBulle.on{opacity:1}
 #mFondu{position:absolute;inset:0;background:var(--nuit);opacity:0;transition:opacity .22s;pointer-events:none}
 #mFondu.on{opacity:1}
-#mAide{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 136px);transform:translateX(-50%);padding:11px 17px;border-radius:14px;background:rgba(16,24,54,.78);color:#fff;font-size:15px;line-height:1.45;text-align:center;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#mAide{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);padding:11px 17px;border-radius:14px;background:rgba(16,24,54,.78);color:#fff;font-size:15px;line-height:1.45;text-align:center;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 #mAide.parti{opacity:0}
-#mManette{position:absolute;width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.65);opacity:0;pointer-events:none}
+#mManette{position:absolute;left:84px;top:calc(100% - env(safe-area-inset-bottom) - 88px);width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.65);opacity:.6;transition:opacity .2s;pointer-events:none}
 #mManette.on{opacity:1}
 #mManette i{position:absolute;left:30px;top:30px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(10,20,48,.35)}
-@media (hover:hover) and (pointer:fine){#mAide b:first-child{font-size:0}#mAide b:first-child:after{content:"Flèches ou ZQSD";font-size:15px}#mAide b:last-of-type{font-size:0}#mAide b:last-of-type:after{content:"Souris appuyée";font-size:15px}}
+#mAide .pc{display:none}
+@media (hover:hover) and (pointer:fine){#mAide .pc{display:inline}#mAide .tel{display:none}#mManette{opacity:0}}
 .vote.appel{animation:appel .5s 3}@keyframes appel{50%{transform:scale(1.03)}}
 .cherche{display:flex;flex-wrap:wrap;gap:6px 8px}
 .cherche label{flex:0 0 100%;font-size:13px;font-weight:700;color:var(--encre2)}
@@ -309,7 +312,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 <div id="lieux"></div>
 <div id="etiqHack" class="etiq lieu"><span>HACKER ZONE</span></div>
 <div id="animVote" class="fixe" hidden></div>
-<div id="marche" hidden><div class="mh"><p>Tu te balades avec <b id="mMoi"></b></p><button id="mSortir" type="button">LA CARTE</button></div><div id="mRepere"></div><div id="mDevant"></div><div id="mBulle"></div><div class="mb"><button id="mLieux" type="button" aria-expanded="false">ALLER VOIR</button><button id="mVue" type="button">VUE : DERRIÈRE</button></div><div id="mListe" hidden></div><button id="mAction" type="button" hidden></button><button id="mSaut" type="button">SAUTER</button><div id="mFondu"></div><p id="mAide"><b>Pouce gauche</b> pour marcher<br><b>Pouce droit</b> pour regarder<br>Touche une chose pour la connaître</p><div id="mManette"><i></i></div></div>
+<div id="marche" hidden><div class="mh"><button id="mSortir" type="button">LA CARTE</button><button id="mLieux" type="button" aria-expanded="false">ALLER VOIR</button><i></i><button id="mSon" type="button"></button><button id="mVue" type="button"></button></div><div id="mRepere"></div><div id="mDevant"></div><div id="mBulle"></div><div id="mListe" hidden></div><button id="mAction" type="button" hidden></button><button id="mSaut" type="button">SAUTER</button><div id="mFondu"></div><p id="mAide"><b>Touche le sol</b> pour y aller<br><span class="tel"><b>Pouce gauche</b> marcher · <b>droit</b> regarder</span><span class="pc"><b>ZQSD</b> marcher · <b>souris</b> regarder · <b>espace</b> sauter</span></p><div id="mManette"><i></i></div></div>
 <div id="etiqCaisse" class="etiq"><span id="etiqCaisseTxt"></span></div>
 <div id="etiqCible" class="etiq"><span id="etiqCibleTxt"></span></div>
 <div id="etiqMaison" class="etiq"><span id="etiqMaisonTxt"></span></div>
@@ -1266,7 +1269,7 @@ m.t += m.v * dt; return true;
 function poser(m, mesh, mesh2, k, haut, ech) {
 const a = A[m.a], b = A[m.b], u = Math.min(1, m.t), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1;
 const x = a.x + dx * u + (-dz / l) * m.cote, z = a.z + dz * u + (dx / l) * m.cote;
-m4.compose(v3.set(x, hautTuile(a) + (hautTuile(b) - hautTuile(a)) * u + haut, z), qR.setFromAxisAngle(axeY, Math.atan2(dx, dz)), s3.setScalar(ech));
+m4.compose(v3.set(x, hRue(a, b, u) + haut, z), qR.setFromAxisAngle(axeY, Math.atan2(dx, dz)), s3.setScalar(ech));
 mesh.setMatrixAt(k, m4); if (mesh2) mesh2.setMatrixAt(k, m4);
 }
 const NPERS = Math.min(420, 30 + Math.ceil(MAXHAB / 6));
@@ -1276,7 +1279,7 @@ const mHabit = new THREE.InstancedMesh(geoHabit, new THREE.MeshLambertMaterial({
 const HABITS = ['#e8453c', '#3d7fd6', '#f2b632', '#2fa7a0', '#8a55c9', '#ff7aa8', '#ffffff', '#5cbf5a', '#ee8a2e'];
 for (let k = 0; k < NPERS; k++) mHabit.setColorAt(k, C(HABITS[k % HABITS.length]));
 [mHabit, mReste].forEach(m => { m.frustumCulled = false; m.castShadow = true; scene.add(m); });
-const passants = mobiles(NPERS, .35, [.62, -.62, .55, -.55]);
+const passants = mobiles(NPERS, .35, [.46, -.46, .42, -.42]);
 const NVOIT = Math.min(90, 6 + Math.ceil(MAXHAB / 40));
 const geoCaisse = fusion([[geoBoite(.19, .11, .36, 0, .04, 0), '#ffffff']]);
 const geoCabine = fusion([[geoBoite(.17, .09, .19, 0, .15, -.02), '#bfe3ff'], ...[[-.09, -.11], [.09, -.11], [-.09, .11], [.09, .11]].map(([x, z]) => [place(new THREE.CylinderGeometry(.045, .045, .03, 8).rotateZ(Math.PI / 2), x, .045, z), '#1d1d1d'])]);
@@ -1418,6 +1421,7 @@ if (H < 45) { passants.forEach((m, k) => { if (k < nVivants[0] && m.b >= 0) essa
 [...bateaux, ...commandos.map(c => c.z), ...navires.map(n => n.g), ...pontons, ...(H < 45 ? forteresse.children.filter(o => o.userData.drone) : [])].forEach(o => { if (visible(o)) essai(suivreObj(o, .2)(w), () => INFO[o.userData.info.t](o.userData.info)); });
 if (mieux) return mieux();
 }
+if (marche && hit && (hit.object === mA || marche.hugo && hit.face && hit.face.normal.y > .7 && Math.abs(hit.point.y - marche.pied) < .5)) return allerA(hit.point);
 const info = hit && infoDe(hit.object); if (info) return INFO[info.t](info, hit.instanceId);
 if (marche && !hit) return choisirMaison(-1);
 if (!hit) { if (!$('#vCarte').hidden) return choisirMaison(-1); return montrerInfo('LA MER', 'Elle sépare la ville de la Hacker Zone. Quand la ville grandit, un nouvel anneau de terre en sort.', '#2cbcd6', 'bateau'); }
@@ -1503,7 +1507,7 @@ let rvIvu = 0, dgv = 0;
 const camB = new THREE.PerspectiveCamera(70, 1, .03, 420), OEIL = .41, MARCHE_H = .17, RAYON = .4, CLIP = .8;
 let marche = null;  // {h, x, z, pied, vy, cap, tete, face, t (case), hugo, jx, jy (manette), recul}
 const touches = new Set(), manette = {id: null, x: 0, y: 0}, regard = {id: null, x: 0, y: 0}, zones = new Map(), lieuxVus = new Set();
-let vue1 = false;
+let vue1 = true; try { vue1 = localStorage.getItem('ville-vue') !== 'dos'; } catch {}
 const heros = new THREE.Group(), pullH = new THREE.MeshLambertMaterial({color: 0xffffff}), membre = (w, h, d, m, x, y) => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.y = -h / 2; b.castShadow = true; g.position.set(x, y, 0); g.add(b); heros.add(g); return g; };
 const [jG, jD, bG, bD] = (() => {
 const jean = new THREE.MeshLambertMaterial({color: 0x2d3a5c}), peau = new THREE.MeshLambertMaterial({color: 0xf1c7a0}), noir = new THREE.MeshLambertMaterial({color: 0x2a1c14}), orange = new THREE.MeshLambertMaterial({color: 0xf7931a});
@@ -1517,7 +1521,7 @@ fragmentShader: 'varying float vP; uniform float uP; void main() { float h = cla
 function cadastre(cx, cz, demi, base, n) {
 const c = new THREE.OrthographicCamera(-demi, demi, demi, -demi, 0, 6), haut = base + CLIP, cible = new THREE.WebGLRenderTarget(n, n), px = new Uint8Array(n * n * 4), caches = [];
 c.position.set(cx, haut, cz); c.up.set(0, 0, -1); c.lookAt(cx, haut - 1, cz); c.updateMatrixWorld(); matRelief.uniforms.uP.value = 6;
-const mobile = new Set([mHabit, mReste, mCaisse, mCabine, mTrait, heros, orage, ...bateaux, ...commandos.map(q => q.z), ...navires.map(q => q.g), ...camions.map(q => q.g), ...nuages, ...forteresse.children.filter(o => o.userData.drone)]);
+const mobile = new Set([mHabit, mReste, mCaisse, mCabine, mTrait, heros, camB, ciel, mFleur, mAile, mPous, mCible, orage, ...bateaux, ...commandos.map(q => q.z), ...navires.map(q => q.g), ...camions.map(q => q.g), ...nuages, ...forteresse.children.filter(o => o.userData.drone)]);
 scene.traverse(o => { if (o.visible && (mobile.has(o) || o.isSprite || o.isLine || o.isPoints || o.material && o.material.transparent)) { o.visible = false; caches.push(o); } });
 montrerDetails(true); majJumeaux(c); trierTout(c); const fond = scene.background, clair = rendu.getClearAlpha(), cc = rendu.getClearColor(new THREE.Color()), omb = rendu.shadowMap.enabled; scene.background = null; scene.overrideMaterial = matRelief; rendu.shadowMap.enabled = false; rendu.setClearColor(0, 0);
 rendu.setRenderTarget(cible); rendu.clear(); rendu.render(scene, c); rendu.readRenderTargetPixels(cible, 0, 0, n, n, px); rendu.setRenderTarget(null);
@@ -1543,7 +1547,7 @@ if (marche.salle) return solPiece(x, z);
 if (marche.hugo) return lire(zoneHugo(), x, z);
 const [i, d] = caseProche(marche.t, x, z), t = A[i]; if (d > 1.02 || t.k < .5 || !terre(t, rvIvu)) return NaN;
 if (Math.hypot(x - A[centre].x, z - A[centre].z) < 1.45) return NaN;
-const b = batDe(t); return b ? lire(zoneBat(b), x, z) : hautTuile(t);
+const b = batDe(t); return b ? lire(zoneBat(b), x, z) : hSol(i, x, z);
 }
 const TOUR_PIEDS = [[0, 0], [.1, 0], [-.1, 0], [0, .1], [0, -.1]];
 function pose(x, z) { let s = -9; const grille = marche.salle || marche.hugo || batDe(A[caseProche(marche.t, x, z)[0]]); for (const [a, b] of TOUR_PIEDS) { const y = solEn(x + a, z + b); if (isNaN(y)) return NaN; if (y > s) s = y; } return grille && s > marche.pied + MARCHE_H ? NaN : s; }
@@ -1560,33 +1564,45 @@ const lieuxVille = () => [{k: 'maison', nom: 'Ta maison'}, {k: 'tour', nom: 'La 
 function majLieux() { const l = lieuxVille(), n = l.filter(q => lieuxVus.has(q.k)).length; $('#mLieux').textContent = 'ALLER VOIR ' + n + '/' + l.length; $('#mListe').innerHTML = l.map(q => '<button type="button" data-k="' + q.k + '"' + (q.rouge ? ' class="rouge"' : '') + '>' + q.nom + (lieuxVus.has(q.k) ? '<i>✓ vu</i>' : '') + '</button>').join(''); return [n, l.length]; }
 function vu(k) { if (lieuxVus.has(k)) return; lieuxVus.add(k); const [n, t] = majLieux(); if (n === t && t > 2) { feuxDemandes += 8; $('#mDevant').textContent = 'Tu as tout visité !'; marche.annonce = 3; } }
 const rueVers = (x, z, min) => { let b = -1, bd = 1e9; for (const i of ruesV) { const d = Math.hypot(A[i].x - x, A[i].z - z); if (d >= min && d < bd && A[i].k > .5 && A[i].d < rvIvu) { bd = d; b = i; } } return b; };
-function placer(i, vx, vz) { const m = marche; fermerPiece(); m.hugo = false; m.t = i; m.x = A[i].x; m.z = A[i].z; m.pied = hautTuile(A[i]); m.vy = 0; m.cap = m.face = Math.atan2(vx - m.x, vz - m.z); m.tete = -.16; m.recul = .4; }
-function devantMaison(h) { const p = places[h], mx = A[p.i].x + p.dx, mz = A[p.i].z + p.dz, b = rueVers(mx, mz, 0); placer(b < 0 ? p.i : b, mx, mz); }
+function placer(i, vx, vz) { const m = marche; fermerPiece(); m.hugo = false; m.t = i; m.x = A[i].x; m.z = A[i].z; m.pied = hautTuile(A[i]); m.vy = 0; m.vx = m.vz = 0; m.but = null; m.cap = m.face = Math.atan2(vx - m.x, vz - m.z); m.tete = vue1 ? -.02 : -.16; m.recul = .4; }
+function devantMaison(h) {
+const p = places[h], mx = A[p.i].x + p.dx, mz = A[p.i].z + p.dz, autres = []; let mieux = null, bs = 1e9;
+A.forEach((t, i) => { if (Math.hypot(t.x - mx, t.z - mz) < 7) for (const k of maisonsDe[i]) if (k !== h && echMaison[k] > .5) autres.push([t.x + places[k].dx, t.z + places[k].dz]); });
+for (const i of ruesV) { const t = A[i]; if (t.k < .5 || t.d >= rvIvu - 1 || Math.hypot(t.x - mx, t.z - mz) > 5) continue;
+for (let k = 0; k < 7; k++) { const x = t.x + (k ? Math.cos(k * 1.047) * .6 : 0), z = t.z + (k ? Math.sin(k * 1.047) * .6 : 0), d = Math.hypot(mx - x, mz - z); if (d < .9 || autres.some(q => Math.hypot(q[0] - x, q[1] - z) < .5)) continue;
+if (lampesXZ.some(o => Math.hypot(o.x - x, o.z - z) < .35)) continue; let g = 0; for (const o of lampesXZ) { const u = clamp(((o.x - x) * (mx - x) + (o.z - z) * (mz - z)) / (d * d)); if (Math.hypot(x + (mx - x) * u - o.x, z + (mz - z) * u - o.z) < .3) g += .4; } for (const [ox, oz] of autres) { const u = clamp(((ox - x) * (mx - x) + (oz - z) * (mz - z)) / (d * d)); if (Math.hypot(x + (mx - x) * u - ox, z + (mz - z) * u - oz) < .34) g++; } const s = Math.abs(d - 1.5) + g * 2.5; if (s < bs) { bs = s; mieux = [i, x, z]; } } }
+if (!mieux) { const b = rueVers(mx, mz, 0); return placer(b < 0 ? p.i : b, mx, mz); }
+placer(mieux[0], mx, mz); const m = marche; m.x = mieux[1]; m.z = mieux[2]; m.pied = hSol(m.t, m.x, m.z); m.cap = m.face = Math.atan2(mx - m.x, mz - m.z);
+}
 function fondu(f) { const e = $('#mFondu'); e.classList.add('on'); setTimeout(() => { if (marche) f(); e.classList.remove('on'); toucheA = performance.now(); }, 260); }
 function allerLieu(k) {
 const q = lieuxVille().find(o => o.k === k); if (!q || !marche || marche.trajet) return; $('#mListe').hidden = true;
 const ici = () => { if (k === 'maison') devantMaison(marche.h); else if (k === 'tour') placer(rueVers(A[centre].x, A[centre].z, 4), A[centre].x, A[centre].z);
-else if (k === 'hugo') { const r = zoneHugo(), m = marche; m.hugo = true; m.t = centre; m.x = r.x; m.z = r.z; m.pied = lire(r, r.x, r.z); m.vy = 0; m.cap = m.face = Math.atan2(r.cx - r.x, r.cz - r.z); m.tete = .05; m.recul = .4; }
+else if (k === 'hugo') { const r = zoneHugo(), m = marche; m.hugo = true; m.t = centre; m.x = r.x; m.z = r.z; m.pied = lire(r, r.x, r.z); m.vy = 0; m.cap = m.face = Math.atan2(r.cx - r.x, r.cz - r.z); m.tete = .05; m.recul = .4; m.vx = m.vz = 0; m.but = null; }
 else { const g = q.b.g.position; placer(rueVers(g.x, g.z, 0), g.x, g.z); } };
 const loin = marche.salle ? marche.dehors.hugo : marche.hugo; if ((k === 'hugo') === !!loin) return fondu(() => { fermerPiece(); ici(); }); fondu(() => { fermerPiece(); traverser(k === 'hugo', ici); });
 }
 function entrer(h) {
-if (!places[h] || echMaison[h] < .5) return; zones.clear(); lieuxVus.clear(); marche = {h, jx: 0, jy: 0, pas: 0, bouge: false, annonce: 0}; devantMaison(h);
-doigts.clear(); direct = false; elan.x = elan.y = 0; touches.clear(); manette.id = regard.id = null; choisirMaison(-1); pullH.color.set(couleurMaison(h)); document.documentElement.classList.add('marche'); $('#mMoi').textContent = ORDRE[h]; $('#marche').hidden = false; $('#mListe').hidden = true; $('#mAide').classList.remove('parti'); $('#mDevant').textContent = ''; majLieux();
+if (!places[h] || echMaison[h] < .5) return; zones.clear(); lieuxVus.clear(); marche = {h, jx: 0, jy: 0, pas: 0, bouge: false, annonce: 3, vx: 0, vz: 0, cours: 0, but: null, rx: 0, ry: 0, regardA: 0, veut: 0, vol: 0, choc: 0, geste: 0, yc: 0}; fleurT = -1; devantMaison(h);
+doigts.clear(); direct = false; elan.x = elan.y = 0; touches.clear(); manette.id = regard.id = null; choisirMaison(-1); pullH.color.set(couleurMaison(h)); matManche.color.copy(pullH.color); poserManette(); document.documentElement.classList.add('marche'); $('#marche').hidden = false; $('#mListe').hidden = true; $('#mAide').classList.remove('parti'); $('#mDevant').textContent = 'Bienvenue ' + ORDRE[h] + ' !'; majLieux(); clearTimeout(aideT); aideT = setTimeout(() => $('#mAide').classList.add('parti'), 9000);
 }
 function sortir() {
 if (!marche) return; if (marche.salle) { const d = marche.dehors; fermerPiece(); Object.assign(marche, d); } canot.visible = false; visite.centre.x = camC.x = marche.x; visite.centre.z = camC.z = marche.z; visite.H = marche.hugo ? 34 * echH : 24; H = 16; visite.suivre = 0;  // la carte reprend là où tu étais
 marche = null; heros.visible = false; choisirMaison(-1); document.documentElement.classList.remove('marche'); $('#marche').hidden = true; etat.mesurer = true;
 }
-const sauter = () => { if (marche && marche.auSol) { marche.vy = 2.5; marche.auSol = false; } };
+let aideT = 0; const sauter = () => { if (marche && !marche.trajet) marche.veut = .14; };  // un appui un peu trop tôt compte quand même
 $('#vBalade').onclick = () => entrer(+$('#vBalade').dataset.h); $('#mSortir').onclick = sortir;
 $('#mSaut').addEventListener('pointerdown', e => { e.preventDefault(); sauter(); toucheA = performance.now(); });
 function agir() { const m = marche; if (!m) return; if (m.trajet) finTrajet(); else if (m.salle) { if (m.pres) utiliser(m.pres); else ressortir(); } else if (m.entree) entrerPiece(m.entree); }
 $('#mAction').onclick = agir;
-$('#mVue').onclick = () => { vue1 = !vue1; $('#mVue').textContent = vue1 ? 'VUE : TES YEUX' : 'VUE : DERRIÈRE'; };
+const changerVue = v => { vue1 = v; try { localStorage.setItem('ville-vue', v ? 'yeux' : 'dos'); } catch {} majVue(); };
+function majVue() { const b = $('#mVue'); b.innerHTML = vue1 ? svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>') : svg('<circle cx="12" cy="6.5" r="3.2"/><path d="M5.5 20v-3.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/>'); b.setAttribute('aria-label', vue1 ? 'Vue par tes yeux. Toucher pour voir ton personnage' : 'Vue derrière ton personnage. Toucher pour voir par tes yeux'); }
+$('#mVue').onclick = () => changerVue(!vue1); majVue();
+const majSonB = () => { $('#mSon').innerHTML = SON[+sonOn]; $('#mSon').setAttribute('aria-label', sonOn ? 'Couper le son' : 'Mettre le son'); }; $('#mSon').onclick = () => { $('#bSon').click(); majSonB(); }; majSonB();
 $('#mLieux').onclick = () => { majLieux(); $('#mListe').hidden = !$('#mListe').hidden; };
 $('#mListe').onclick = e => { const b = e.target.closest('button'); if (b) allerLieu(b.dataset.k); };
-const finTouche = id => { if (id === manette.id) { manette.id = null; if (marche) marche.jx = marche.jy = 0; $('#mManette').classList.remove('on'); } if (id === regard.id) regard.id = null; };
+function poserManette() { const m = $('#mManette'); m.style.left = m.style.top = ''; m.firstElementChild.style.transform = ''; }  // au repos, elle attend en bas à gauche
+const finTouche = id => { if (id === manette.id) { manette.id = null; if (marche) marche.jx = marche.jy = 0; $('#mManette').classList.remove('on'); poserManette(); } if (id === regard.id) regard.id = null; };
 const zoneM = $('#marche'); let bout = null;
 zoneM.addEventListener('pointerdown', e => {
 if (!marche || e.target.closest('button')) return; if (e.isPrimary) { finTouche(manette.id); finTouche(regard.id); } try { zoneM.setPointerCapture(e.pointerId); } catch {}
@@ -1597,11 +1613,12 @@ else if (regard.id === null) Object.assign(regard, {id: e.pointerId, x: e.client
 });
 zoneM.addEventListener('pointermove', e => {
 if (!marche) return; if (bout && bout.id === e.pointerId && Math.hypot(e.clientX - bout.x, e.clientY - bout.y) > 9) { bout = null; $('#mAide').classList.add('parti'); if (e.pointerId === manette.id) $('#mManette').classList.add('on'); }
-if (e.pointerId === manette.id) { let dx = (e.clientX - manette.x) / 46, dy = (e.clientY - manette.y) / 46; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } marche.jx = Math.abs(dx) < .12 ? 0 : dx; marche.jy = Math.abs(dy) < .12 ? 0 : -dy; $('#mManette').firstElementChild.style.transform = 'translate(' + dx * 34 + 'px,' + dy * 34 + 'px)'; }
-else if (e.pointerId === regard.id) { marche.cap -= (e.clientX - regard.x) * .0062; marche.tete = clamp(marche.tete - (e.clientY - regard.y) * .0045, -.9, 1); regard.x = e.clientX; regard.y = e.clientY; }
+if (e.pointerId === manette.id) { let dx = (e.clientX - manette.x) / 46, dy = (e.clientY - manette.y) / 46; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; if (l > 1.25) { manette.x = e.clientX - dx * 46 * 1.25; manette.y = e.clientY - dy * 46 * 1.25; const b = $('#mManette'); b.style.left = manette.x + 'px'; b.style.top = manette.y + 'px'; } } marche.jx = Math.abs(dx) < .12 ? 0 : dx; marche.jy = Math.abs(dy) < .12 ? 0 : -dy; $('#mManette').firstElementChild.style.transform = 'translate(' + dx * 34 + 'px,' + dy * 34 + 'px)'; }
+else if (e.pointerId === regard.id) { marche.rx -= (e.clientX - regard.x) * .0062; marche.ry -= (e.clientY - regard.y) * .0045; regard.x = e.clientX; regard.y = e.clientY; }
 });
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) zoneM.addEventListener(t, e => { const court = t === 'pointerup' && bout && bout.id === e.pointerId && performance.now() - bout.t < 350; if (bout && bout.id === e.pointerId) bout = null; finTouche(e.pointerId); if (court && marche) toucher(e); });
-addEventListener('keydown', e => { if (!marche || e.target.matches && e.target.matches('input')) return; if (e.key === 'Escape') return sortir(); if (e.code === 'KeyE') return agir(); if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) sauter(); return; } if (/^(Arrow|Key[WASD]$)/.test(e.code)) { touches.add(e.code); e.preventDefault(); $('#mAide').classList.add('parti'); } });
+addEventListener('keydown', e => { if (!marche || e.target.matches && e.target.matches('input')) return; if (e.key === 'Escape') return sortir(); if (e.code === 'KeyE') return agir(); if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) sauter(); return; } if (/^(Arrow|Shift|Key[WASD]$)/.test(e.code)) { touches.add(e.code); e.preventDefault(); $('#mAide').classList.add('parti'); } });
+zoneM.addEventListener('wheel', e => { e.preventDefault(); if (marche && Math.abs(e.deltaY) > 4 && vue1 === e.deltaY > 0) changerVue(e.deltaY < 0); }, {passive: false});
 addEventListener('keyup', e => touches.delete(e.code)); addEventListener('blur', () => { touches.clear(); finTouche(manette.id); finTouche(regard.id); });
 const vTete = new THREE.Vector3(), vVoisin = new THREE.Vector3(); let voisinP = -1;
 const SALUTS = ['Salut voisin !', 'Bonne balade !', 'Bienvenue en ville !', 'Hey !'];
@@ -1613,27 +1630,38 @@ const [i] = caseProche(marche.t, x, z), b = batDe(A[i]); if (b) { const s = lire
 for (const c of [i, ...A[i].voisins]) for (const k of maisonsDe[c]) if (echMaison[k] > .5 && y < hautTuile(A[c]) + HAUT_M[places[k].type] * places[k].ey + .4 && Math.hypot(A[c].x + places[k].dx - x, A[c].z + places[k].dz - z) < .4) return true;
 return Math.hypot(x - A[centre].x, z - A[centre].z) < 1.2;
 }
+const GLISSE = [0, .35, -.35, .75, -.75, 1.15, -1.15];  // contre un mur, on glisse au lieu de rester collé
+const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function marcher(dt, temps) {
 const m = marche, T = c => touches.has(c) ? 1 : 0;
 if (m.salle) m.salle.anime.forEach(f => f(temps, dt));
 const av = m.trajet ? 0 : clamp(m.jy + T('ArrowUp') + T('KeyW') - T('ArrowDown') - T('KeyS'), -1, 1), co = m.trajet ? 0 : clamp(m.jx + T('KeyD') - T('KeyA'), -1, 1); m.cap += (T('ArrowLeft') - T('ArrowRight')) * 2 * dt;
-if (regard.id === null && !vue1 && av > -.5) m.cap -= co * 1.1 * dt;  // à un seul pouce : la vue suit le virage
-m.bouge = !!(m.salle || av || co || T('ArrowLeft') || T('ArrowRight')) || !m.auSol;
-const s = Math.sin(m.cap), c = Math.cos(m.cap), l = Math.max(1, Math.hypot(av, co)), v = 2.1 * dt / l, dx = (s * av - c * co) * v, dz = (c * av + s * co) * v;
-const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .06)); if (av || co) for (let k = 0; k < n; k++) avancerVers(dx / n, dz / n) || avancerVers(dx / n, 0) || avancerVers(0, dz / n);
-if (av || co) { let e = Math.atan2(dx, dz) - m.face; e = Math.atan2(Math.sin(e), Math.cos(e)); m.face += e * (1 - Math.exp(-14 * dt)); m.pas += dt * 12; }
-if (m.trajet) { naviguer(dt, temps); m.vy = 0; }
+{ const g = 1 - Math.exp(-26 * dt); m.cap += m.rx * g; m.tete = clamp(m.tete + m.ry * g, -1.1, 1.15); m.regardA = Math.abs(m.rx) + Math.abs(m.ry) > .002 || regard.id !== null ? 0 : m.regardA + dt; m.rx *= 1 - g; m.ry *= 1 - g; if (m.regardA > 1.4 && av > .3 && !m.trajet) m.tete = lerp(m.tete, vue1 ? -.03 : -.16, 1 - Math.exp(-1.3 * dt)); }
+if (regard.id === null && av > -.5) m.cap -= (vue1 ? m.jx * .9 : co * 1.1) * dt;  // à un seul pouce : la vue suit le virage
+const s = Math.sin(m.cap), c = Math.cos(m.cap), l = Math.max(1, Math.hypot(av, co)), va0 = Math.hypot(m.vx, m.vz); if (av || co) m.but = null; const vb = m.but && !m.trajet ? versBut(dt, m.but.lance ? va0 : 1) : null; if (m.but && va0 > .8) m.but.lance = true; if (m.but && !m.but.lance) { m.but.depuis = (m.but.depuis || 0) + dt; if (m.but.depuis > .8) m.but = null; }
+const force = Math.hypot(av, co), fond = !m.salle && (vb ? Math.hypot(m.but ? m.but.x - m.x : 0, m.but ? m.but.z - m.z : 0) > 2.5 : force > .92 && av > .4); m.cours = clamp(m.cours + (fond ? T('ShiftLeft') || T('ShiftRight') ? 6 : 1 : -4) * dt, 0, 1);
+const vit = (m.salle ? 1.7 : 2) + 1.3 * clamp(m.cours * 2 - 1), wx = vb ? vb[0] * vit : (s * av - c * co) / l * vit, wz = vb ? vb[1] * vit : (c * av + s * co) / l * vit, pousse = wx || wz, gl = 1 - Math.exp(-(pousse ? 11 : 15) * (m.auSol ? 1 : .35) * dt); m.vx += (wx - m.vx) * gl; m.vz += (wz - m.vz) * gl; if (!pousse && Math.hypot(m.vx, m.vz) < .05) m.vx = m.vz = 0;
+const dx = m.vx * dt, dz = m.vz * dt, x0 = m.x, z0 = m.z, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .06)); if ((dx || dz) && !m.trajet) for (let k = 0; k < n; k++) GLISSE.some(a => { const k = Math.cos(a) / n, q = Math.sin(a) / n * Math.sign(k), e = Math.cos(a); return avancerVers((dx * k - dz * q) * e, (dz * k + dx * q) * e); });
+if (!m.trajet && dt > 0) { const r = Math.hypot(m.x - x0, m.z - z0) / dt, q = Math.hypot(m.vx, m.vz); if (q > .3 && r < q * .6) { m.vx = (m.x - x0) / dt; m.vz = (m.z - z0) / dt; m.cours = Math.min(m.cours, .4); } }
+if (!m.salle && !m.hugo && !m.trajet) { const ote = (q, r) => { if (q.b < 0 || q.a < 0) return; const a = A[q.a], b = A[q.b], u = Math.min(1, q.t), lx = b.x - a.x, lz = b.z - a.z, L = Math.hypot(lx, lz) || 1, x = m.x - (a.x + lx * u - lz / L * q.cote), z = m.z - (a.z + lz * u + lx / L * q.cote), d = Math.hypot(x, z); if (d < r && d > .001) avancerVers(x / d * Math.min(r - d, 3 * dt), z / d * Math.min(r - d, 3 * dt)); }; for (let k = 0; k < nVivants[0]; k++) ote(passants[k], .2); for (let k = 0; k < nVivants[1]; k++) ote(voitures[k], .3); for (const o of obst) { const x = m.x - o.x, z = m.z - o.z, d = Math.hypot(x, z); if (d < o.r && d > .001) avancerVers(x / d * (o.r - d), z / d * (o.r - d)); } }
+const va1 = m.trajet ? 0 : Math.hypot(m.vx, m.vz), allure = clamp(va1 / 2, 0, 1.5), marchant = va1 > .15; m.bouge = !!(m.salle || pousse || marchant || m.but || T('ArrowLeft') || T('ArrowRight')) || !m.auSol || m.geste > 0 || Math.abs(m.rx) > .001;
+if (marchant) { let e = Math.atan2(m.vx, m.vz) - m.face; e = Math.atan2(Math.sin(e), Math.cos(e)); m.face += e * (1 - Math.exp(-14 * dt)); const p0 = Math.floor(m.pas / Math.PI); m.pas += va1 * dt * 5.2; if (m.auSol && Math.floor(m.pas / Math.PI) !== p0) { const rue = !m.salle && (m.hugo || enRue(A[m.t])); bruitPas(m.salle ? 420 : rue ? 1100 : 620, .05 + .04 * m.cours); if (m.cours > .8) poussiere(1); } }
+if (m.trajet) { naviguer(dt, temps); m.vy = 0; m.vx = m.vz = 0; }
+m.vol = m.auSol ? 0 : m.vol + dt; if (m.veut > 0) { m.veut -= dt; if (m.auSol || m.vol < .1 && m.vy <= 0) { m.vy = 2.5; m.auSol = false; m.vol = 1; m.veut = 0; bruitPas(700, .06); } } const chute = m.auSol ? 0 : -m.vy;
 const sol = m.trajet ? m.pied : pose(m.x, m.z), base = isNaN(sol) ? m.pied : sol; m.vy -= 9 * dt; m.pied += m.vy * dt; if (m.pied <= base) { m.pied = m.auSol ? lerp(Math.min(m.pied - m.vy * dt, base), base, 1 - Math.exp(-16 * dt)) : base; m.vy = 0; m.auSol = true; } else if (m.auSol && m.pied - base < .3 && m.vy <= 0) { m.pied = lerp(m.pied, base, 1 - Math.exp(-16 * dt)); m.vy = 0; } else m.auSol = false;
-const pasA = m.auSol ? (av || co ? Math.sin(m.pas) * .75 : 0) : .5; jG.rotation.x = pasA; jD.rotation.x = -pasA; bG.rotation.x = -pasA; bD.rotation.x = pasA; if (!m.auSol) { bG.rotation.x = bD.rotation.x = -2.6; }
-heros.position.set(m.x, m.pied + (m.auSol && (av || co) ? Math.abs(Math.sin(m.pas)) * .015 : 0), m.z); heros.rotation.y = m.face;
-const ct = Math.cos(m.tete), st = Math.sin(m.tete), hy = m.pied + OEIL + (vue1 ? 0 : .12); let but = vue1 ? 0 : 1.75;
+if (chute > 1.2 && m.auSol) { m.choc = Math.min(.07, chute * .022); bruitPas(300, .14); vibrer(8); if (!m.salle) poussiere(4); } m.choc *= Math.exp(-9 * dt); m.geste = Math.max(0, m.geste - dt * 3.2);
+const pasA = m.auSol ? (marchant ? Math.sin(m.pas) * .6 * Math.min(1.3, allure + .2) : 0) : .5; jG.rotation.x = pasA; jD.rotation.x = -pasA; bG.rotation.x = -pasA; bD.rotation.x = pasA; if (!m.auSol) { bG.rotation.x = bD.rotation.x = -2.6; }
+heros.position.set(m.x, m.pied + (m.auSol && marchant ? Math.abs(Math.sin(m.pas)) * .015 : 0), m.z); heros.rotation.y = m.face;
+m.yc = Math.abs(m.yc - m.pied) > .7 ? m.pied : lerp(m.yc, m.pied, 1 - Math.exp(-(m.auSol ? 13 : 45) * dt)); const pres1 = 1 - clamp(m.recul / .6), bal = CALME ? 0 : pres1 * (m.auSol && marchant ? Math.min(1, allure) : 0); m.bal = lerp(m.bal || 0, bal, 1 - Math.exp(-10 * dt));
+const ct = Math.cos(m.tete), st = Math.sin(m.tete), hy = m.yc + OEIL + .12 * (1 - pres1) - m.choc + Math.abs(Math.sin(m.pas)) * .013 * m.bal; let but = vue1 ? 0 : 1.75;
 if (!vue1) for (let d = .15; d <= 1.75; d += .1) if (murCam(m.x - s * ct * d, hy - st * d, m.z - c * ct * d)) { but = Math.max(0, d - .14); break; }
-m.recul = but < m.recul ? but : lerp(m.recul, but, 1 - Math.exp(-5 * dt)); heros.visible = m.recul > .42;
-camB.fov = aspect < 1 ? 76 : 58; camB.aspect = aspect; camB.position.set(m.x - s * ct * m.recul, hy - st * m.recul, m.z - c * ct * m.recul); camB.lookAt(camB.position.x + s * ct, camB.position.y + st, camB.position.z + c * ct); camB.updateProjectionMatrix(); camB.updateMatrixWorld();
+m.recul = but < m.recul ? (vue1 ? lerp(m.recul, 0, 1 - Math.exp(-9 * dt)) : but) : lerp(m.recul, but, 1 - Math.exp(-5 * dt)); heros.visible = true; { const v = m.recul > .42; if (heros.userData.vu !== v) { heros.userData.vu = v; heros.traverse(o => { if (o.isMesh) { o.material.colorWrite = o.material.depthWrite = v; } }); } }  // par tes yeux, il ne reste que ton ombre
+{ const b = Math.sin(m.pas) * m.bal, g = Math.sin(m.geste * Math.PI) * .07, r = .004 * Math.sin(temps * 1.7), sa = m.auSol ? 0 : .025; mD.position.set(.1, -.148 + r + sa + b * .006, -.2 + b * .03 - g); mG.position.set(-.1, -.148 - r + sa - b * .006, -.2 - b * .03); mD.rotation.set(.32 + g * 3, .12, 0); mG.rotation.set(.32, -.12, 0); }
+m.fov = lerp(m.fov || 0, clamp(m.cours * 2 - 1) * (CALME ? 0 : 5), 1 - Math.exp(-5 * dt)); camB.fov = (aspect < 1 ? 76 + 8 * pres1 : 58 + 6 * pres1) + m.fov; camB.aspect = aspect; { const lat = Math.cos(m.pas) * .007 * m.bal; camB.position.set(m.x - s * ct * m.recul - c * lat, hy - st * m.recul, m.z - c * ct * m.recul + s * lat); } camB.lookAt(camB.position.x + s * ct, camB.position.y + st, camB.position.z + c * ct); camB.updateProjectionMatrix(); camB.updateMatrixWorld();
 { const ph = places[m.h], th = A[ph.i], e = $('#mRepere'), hx = th.x + ph.dx, hz = th.z + ph.dz; e.hidden = m.hugo || m.salle || m.trajet || Math.hypot(hx - m.x, hz - m.z) < 1.3; if (!e.hidden) { v3.set(hx, hautTuile(th) + HAUT_M[ph.type] * ph.ey + .15, hz).project(camB); const dos = v3.z > 1, x = dos ? -v3.x * 9 : v3.x, bord = Math.abs(x) > .8 || dos;
 const txt = bord ? (x < 0 ? '◀ TA MAISON' : 'TA MAISON ▶') : 'TA MAISON'; if (e.textContent !== txt) e.textContent = txt;
 const px = bord ? (x < 0 ? 70 : innerWidth - 70) : clamp((x + 1) / 2 * innerWidth, 70, innerWidth - 70), py = clamp((1 - (bord ? .35 : v3.y)) / 2 * innerHeight, 190, innerHeight * .7); e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-100%)'; } }
-const posP = k => { const p = passants[k], a = A[p.a], b = A[p.b], u = Math.min(1, p.t), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; return vVoisin.set(a.x + dx * u - dz / l * p.cote, lerp(hautTuile(a), hautTuile(b), u) + .5, a.z + dz * u + dx / l * p.cote); };
+const posP = k => { const p = passants[k], a = A[p.a], b = A[p.b], u = Math.min(1, p.t), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; return vVoisin.set(a.x + dx * u - dz / l * p.cote, hRue(a, b, u) + .5, a.z + dz * u + dx / l * p.cote); };
 if (nImage % 10 === 0) { voisinP = -1; let bd = 1.5; if (!m.hugo && !m.salle && !m.trajet) for (let k = 0; k < nVivants[0]; k++) { if (passants[k].a < 0 || passants[k].b < 0 || habitant(k) === m.h) continue; const d = posP(k).distanceTo(vTete.set(m.x, m.pied + .5, m.z)); if (d < bd) { bd = d; voisinP = k; } } if (voisinP >= 0) { const t = ORDRE[habitant(voisinP)] + ' : ' + SALUTS[voisinP % SALUTS.length]; if ($('#mBulle').textContent !== t) $('#mBulle').textContent = t; } }
 { const e = $('#mBulle'); let on = voisinP >= 0 && passants[voisinP].b >= 0; if (on) { posP(voisinP).project(camB); on = vVoisin.z < 1 && Math.abs(vVoisin.x) < .95 && Math.abs(vVoisin.y) < .8; if (on) { const w = e.offsetWidth / 2 + 8; e.style.transform = 'translate(' + clamp((vVoisin.x + 1) / 2 * innerWidth, w, innerWidth - w).toFixed(1) + 'px,' + ((1 - vVoisin.y) / 2 * innerHeight).toFixed(1) + 'px) translate(-50%,-100%)'; } } e.classList.toggle('on', on); }
 if (nImage % 6 === 0) {
@@ -1645,11 +1673,14 @@ const e = $('#mAction'); if (e.textContent !== t) e.textContent = t; e.hidden = 
 }
 if (m.trajet) return;
 if (m.salle) { const e = $('#mDevant'); if (e.textContent !== m.salle.nom) e.textContent = m.salle.nom; return; }
-if (m.annonce > 0) { m.annonce -= dt; return; }
+if (m.annonce > 0) m.annonce -= dt;
 if (nImage % 8 === 0) {  // où es-tu, et à qui est la maison devant toi ?
-let txt = ''; m.entree = null; const b = !m.hugo && batDe(A[m.t]), dt0 = Math.hypot(m.x - A[centre].x, m.z - A[centre].z);
-if (m.hugo) { txt = 'La Hacker Zone'; vu('hugo'); if (Math.hypot(m.x - groupeHugo.position.x, m.z - groupeHugo.position.z) < 6.5 * echH) m.entree = {type: 'labo', texte: 'ENTRER DANS LE LABO'}; } else if (b) { txt = b.nom.charAt(0) + b.nom.slice(1).toLowerCase(); vu(b.type); if (PIECES[b.type]) m.entree = {type: b.type, texte: {hopital: 'ENTRER DANS L\'HÔPITAL', ferme: 'ENTRER DANS LA GRANGE', minage: 'ENTRER DANS LE HALL'}[b.type]}; } else if (dt0 < 2.6) { txt = 'La tour Bitcoin'; vu('tour'); m.entree = {type: 'tour', texte: 'ENTRER DANS LA TOUR'}; }
-else { let q0 = -1, bd = 2.4; const fs = Math.sin(m.face), fc = Math.cos(m.face); for (const q of new Set([m.t, ...A[m.t].voisins, ...A[m.t].voisins.flatMap(v => A[v].voisins)])) for (const k of maisonsDe[q]) { if (echMaison[k] < .5) continue; const x = A[q].x + places[k].dx - m.x, z = A[q].z + places[k].dz - m.z, d = Math.hypot(x, z); if (d < bd && (x * fs + z * fc) / d > .8) { bd = d; q0 = k; } } if (q0 === m.h) { txt = 'Ta maison'; vu('maison'); } else if (q0 >= 0) txt = 'Maison de ' + ORDRE[q0]; if (q0 >= 0 && bd < 1.5) m.entree = {type: 'maison', h: q0, texte: q0 === m.h ? 'ENTRER CHEZ TOI' : 'ENTRER'}; }
+let txt = ''; m.entree = null; const b = !m.hugo && (batDe(A[m.t]) || (v => v && batDe(v))(A[m.t].voisins.map(v => A[v]).find(v => batDe(v) && ((v.x - m.x) * Math.sin(m.cap) + (v.z - m.z) * Math.cos(m.cap)) > .7 * Math.hypot(v.x - m.x, v.z - m.z)))), dt0 = Math.hypot(m.x - A[centre].x, m.z - A[centre].z);
+const mien = (() => { if (m.hugo || echMaison[m.h] < .5) return false; const p = places[m.h], x = A[p.i].x + p.dx - m.x, z = A[p.i].z + p.dz - m.z, d = Math.hypot(x, z); return d < 2.6 && (x * Math.sin(m.cap) + z * Math.cos(m.cap)) / d > .85; })();
+if (mien) { vu('maison'); m.entree = {type: 'maison', h: m.h, texte: 'ENTRER CHEZ TOI'}; }
+else if (m.hugo) { txt = 'La Hacker Zone'; vu('hugo'); if (Math.hypot(m.x - groupeHugo.position.x, m.z - groupeHugo.position.z) < 6.5 * echH) m.entree = {type: 'labo', texte: 'ENTRER DANS LE LABO'}; } else if (b) { txt = b.nom.charAt(0) + b.nom.slice(1).toLowerCase(); vu(b.type); if (PIECES[b.type]) m.entree = {type: b.type, texte: {hopital: 'ENTRER DANS L\'HÔPITAL', ferme: 'ENTRER DANS LA GRANGE', minage: 'ENTRER DANS LE HALL'}[b.type]}; } else if (dt0 < 2.6 || dt0 < 5.2 && ((A[centre].x - m.x) * Math.sin(m.cap) + (A[centre].z - m.z) * Math.cos(m.cap)) > .8 * dt0) { txt = 'La tour Bitcoin'; vu('tour'); m.entree = {type: 'tour', texte: 'ENTRER DANS LA TOUR'}; }
+else { let q0 = -1, bd = 2.4; const fs = Math.sin(m.face), fc = Math.cos(m.face); for (const q of new Set([m.t, ...A[m.t].voisins, ...A[m.t].voisins.flatMap(v => A[v].voisins)])) for (const k of maisonsDe[q]) { if (echMaison[k] < .5) continue; const x = A[q].x + places[k].dx - m.x, z = A[q].z + places[k].dz - m.z, d = Math.hypot(x, z); if (d < bd && (x * fs + z * fc) / d > .8) { bd = d; q0 = k; } } if (q0 === m.h) { txt = 'Ta maison'; if (bd < 1.5) vu('maison'); } else if (q0 >= 0) txt = 'Maison de ' + ORDRE[q0]; if (q0 >= 0 && bd < 1.5) m.entree = {type: 'maison', h: q0, texte: q0 === m.h ? 'ENTRER CHEZ TOI' : 'ENTRER CHEZ ' + ORDRE[q0]}; }
+if (m.entree) txt = '';  // le bouton le dit déjà
 if (m.annonce <= 0) { const el_ = $('#mDevant'); if (el_.textContent !== txt) el_.textContent = txt; }
 }
 }
@@ -1732,14 +1763,14 @@ const e = panneau(2.6, .95, (x, w, h) => { const hu = Math.round(hugoDe(visite.j
 for (const x of [-2.6, 2.6]) { const r = new THREE.Group(); r.add(boite(.5, 1.3, 3.4, '#120c1c')); for (let y = 0; y < 4; y++) for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.012, .05, .34), luit(k % 3 ? 0xff2a44 : 0x7a1020)); b.position.set(-Math.sign(x) * .256, .25 + y * .28, -1.35 + k * .54); r.add(b); } p.objet(r, x, -.3, .5, 3.4, 1.3, 'LES CARTES DE HUGO', 'Il en branche de nouvelles toutes les 10 minutes.', '#e5233d', 'danger'); }
 const hugo = p.objet(bonhomme('#15121d', '#15121d', '#d9b295'), .62, .25, .2, .2, .5, 'HUGO', '« Qui t\'a laissé entrer ? » Il croit qu\'il va gagner. Votez, partagez : c\'est ce qui l\'arrête.', '#e5233d', 'danger'); hugo.children.slice(6, 8).forEach(o => o.material = luit(0xff2a44)); p.anime.push(() => { if (marche) hugo.rotation.y = Math.atan2(marche.x - hugo.position.x, marche.z - hugo.position.z); }); p.nom = 'Dans le labo de Hugo'; return p;
 }};
-function fermerPiece() { const m = marche; if (!m || !m.salle) return; scene.add(heros); m.salle.s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }); m.salle = null; choisirMaison(-1); }
+function fermerPiece() { const m = marche; if (!m || !m.salle) return; scene.add(heros); scene.add(camB, mCible); m.but = null; m.salle.s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }); m.salle = null; choisirMaison(-1); }
 function entrerPiece(e) {
-const m = marche; m.dehors = {x: m.x, z: m.z, pied: m.pied, cap: m.cap, t: m.t, hugo: m.hugo}; fondu(() => { if (!marche) return; const p = PIECES[e.type](e.h); m.salle = p; p.s.add(heros); m.x = 0; m.z = p.D / 2 - .75; m.pied = 0; m.vy = 0; m.cap = m.face = Math.PI; m.tete = -.2; m.recul = 1.2; choisirMaison(-1); });
+const m = marche; m.geste = 1; m.dehors = {x: m.x, z: m.z, pied: m.pied, cap: m.cap, t: m.t, hugo: m.hugo}; fondu(() => { if (!marche) return; const p = PIECES[e.type](e.h); m.salle = p; m.but = null; m.vx = m.vz = 0; vibrer(12); p.s.add(heros); m.x = 0; m.z = p.D / 2 - .75; m.pied = 0; m.vy = 0; m.cap = m.face = Math.PI; m.tete = -.2; m.recul = 1.2; choisirMaison(-1); });
 }
 const ressortir = () => fondu(() => { const m = marche; if (!m || !m.salle) return; fermerPiece(); Object.assign(m, m.dehors, {vy: 0, cap: m.dehors.cap + Math.PI, face: m.dehors.cap + Math.PI, tete: -.16, recul: .4}); });
 const solPiece = (x, z) => { const p = marche.salle; if (Math.abs(x) > p.W / 2 - .06 || Math.abs(z) > p.D / 2 - .06) return NaN; let y = 0; for (const [a, b, c, d, h] of p.murs) if (x > a && x < c && z > b && z < d && h > y) y = h; return y > 1.4 ? NaN : y; };
-function utiliser(q) { if (q.faire) q.faire(q); montrerInfo(q.nom, q.info, q.coul, q.picto, null, q.bouton || null); }
-function toucherPiece() { const h = lanceur.intersectObjects(marche.salle.g.children, true).find(o => { for (let p = o.object; p; p = p.parent) if (p.userData.objet) return true; return false; }); if (!h) return choisirMaison(-1); let p = h.object; while (!p.userData.objet) p = p.parent; utiliser(p.userData.objet); }
+function utiliser(q) { marche.geste = 1; vibrer(8); if (q.faire) q.faire(q); montrerInfo(q.nom, q.info, q.coul, q.picto, null, q.bouton || null); }
+function toucherPiece() { const hs = lanceur.intersectObjects(marche.salle.g.children, true), h = hs.find(o => { for (let p = o.object; p; p = p.parent) if (p.userData.objet) return true; return false; }); if (!h || hs[0].point.y < .03) return hs[0] && hs[0].point.y < .03 ? allerA(hs[0].point) : choisirMaison(-1); let p = h.object; while (!p.userData.objet) p = p.parent; utiliser(p.userData.objet); }
 const canot = new THREE.Group(); canot.add(boite(.62, .06, 1.35, '#3b4350', 0, .02), boite(.62, .16, .16, '#ff7a1a', 0, .05, .66), boite(.16, .16, 1.35, '#ff7a1a', -.32, .05), boite(.16, .16, 1.35, '#ff7a1a', .32, .05), boite(.18, .3, .16, '#1b2238', 0, .05, -.72)); fondre(canot);
 { const e = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.3, 0, -.7, -1.1, 0, -3.4, -.35, 0, -3, .3, 0, -.7, .35, 0, -3, 1.1, 0, -3.4]), 3)), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false})); e.position.y = .03; canot.add(e); } canot.visible = false; scene.add(canot);
 const COTE = 1;  // le port est plein de cargos : on arrive par le flanc
@@ -1814,7 +1845,7 @@ mCap.setMatrixAt(i, m4.compose(v3.set(t.x, hautTuile(t), t.z), q0, s3.set(1, 1, 
 });
 rochers.forEach((r, k) => { const t = A[r.i]; if (t.d < rvI || t.k < .2) { mRocher.setMatrixAt(k, ZERO); return; } mRocher.setMatrixAt(k, m4.compose(v3.set(t.x + r.dx, hautTuile(t) - .04, t.z + r.dz), qR.setFromAxisAngle(axeY, r.r), s3.setScalar(r.e * t.k))); });
 traits.forEach((r, k) => { const t = A[r.i]; if (t.d >= rvI - 1 || t.k < .5 || t.couvert) { mTrait.setMatrixAt(k, ZERO); return; } mTrait.setMatrixAt(k, m4.compose(v3.set(t.x, hautTuile(t) + .012, t.z), qR.setFromAxisAngle(axeY, r.ry), s3.set(1, 1, 1))); });
-[mA, mCap, mRocher, mTrait].forEach(m => m.instanceMatrix.needsUpdate = true);
+[mA, mCap, mRocher, mTrait].forEach(m => m.instanceMatrix.needsUpdate = true); majRampes();
 }
 const montre = Math.min(NB, nHab); let bougeM = bouge;
 for (let k = 0; k < NB; k++) {
@@ -1842,8 +1873,8 @@ g.position.set(t.x, hautTuile(t), t.z); g.scale.setScalar((GRANDS.has(b.type) ? 
 g.userData.anime.forEach(f => f(temps));
 });
 const nR = nRuesDans(rvI), vivant = monte > .6, nP = vivant ? Math.min(NPERS, Math.round(nHab), Math.round(12 + nHab / 6)) : 0, nV = vivant ? Math.min(NVOIT, Math.floor(nHab / 40)) : 0; nVivants[0] = nP; nVivants[1] = nV;
-if (H <= 62) passants.forEach((m, k) => { if (k >= nP || !avancer(m, dt, nR, rvI)) { mHabit.setMatrixAt(k, ZERO); mReste.setMatrixAt(k, ZERO); return; } poser(m, mHabit, mReste, k, Math.abs(Math.sin(temps * 9 + m.ph)) * .03, 1); });
-voitures.forEach((m, k) => { if (k >= nV || !avancer(m, dt, nR, rvI)) { mCaisse.setMatrixAt(k, ZERO); mCabine.setMatrixAt(k, ZERO); return; } poser(m, mCaisse, mCabine, k, 0, 1.15); });
+if (H <= 62) passants.forEach((m, k) => { if (k >= nP || !avancer(m, marche && k === voisinP ? dt * .15 : dt, nR, rvI)) { mHabit.setMatrixAt(k, ZERO); mReste.setMatrixAt(k, ZERO); return; } poser(m, mHabit, mReste, k, Math.abs(Math.sin(temps * 9 + m.ph)) * .03, 1); });
+voitures.forEach((m, k) => { if (k >= nV || !avancer(m, gene(m) && (m.att = (m.att || 0) + dt) < 2.5 ? 0 : (m.att = Math.max(0, (m.att || 0) - dt * .8), dt), nR, rvI)) { mCaisse.setMatrixAt(k, ZERO); mCabine.setMatrixAt(k, ZERO); return; } poser(m, mCaisse, mCabine, k, 0, 1.15); });
 [mHabit, mReste, mCaisse, mCabine].forEach(m => m.instanceMatrix.needsUpdate = true);
 if (bouge || lampes.vu !== rvI) {
 lampes.vu = rvI;
@@ -1915,6 +1946,7 @@ else { c.z.visible = false; const v = (u - .8) / .2, bx = 4.95 * Math.cos(c.hall
 }); }
 vapeursHugo.forEach(s => { const p = (s.userData.p + temps * .12) % 1; s.position.set(s.userData.x + Math.sin(p * 7) * .3, 2.2 + p * 3.2, s.userData.z); const e = .7 + p * 2; s.scale.set(e, e, 1); s.material.opacity = (1 - p) * .5 * monteB; });
 if (marche) { marcher(dt, temps); visite.centre.x = camC.x = marche.x; visite.centre.z = camC.z = marche.z; visite.H = H = 16; visite.suivre = 0; }
+if (marche || ciel.visible || scene.fog.near < 1e4) decorBalade(dt, temps);
 if (!doigts.size && !marche && (elan.x || elan.y)) { glisserDe(elan.x * dt * 1000, elan.y * dt * 1000); const f = Math.exp(-5.5 * dt); elan.x *= f; elan.y *= f; if (Math.hypot(elan.x, elan.y) < .02) elan.x = elan.y = 0; }
 if (visite.H == null) { visite.centre.x = visite.centre.z = -distHugo(rVisF) / Math.SQRT2 * .44; visite.H = bornerH(vueEntiere()); visite.suivre = temps + 2.5; }
 else if (visite.suivre > temps && !doigts.size && !pv) { visite.centre.x = visite.centre.z = -distHugo(rVisF) / Math.SQRT2 * .44; visite.H = bornerH(vueEntiere()); }  // l'île grandit : la vue la suit
@@ -1970,7 +2002,7 @@ const repos = now - toucheA, bouge = repos < 1200 || marche && marche.bouge || e
 if (now - dessinA < (bouge ? 1000 / 60 : repos < 30000 ? 1000 / 30 : 50) - 4) return;
 dessinA = now; vientDeDessiner = true; image(now);
 }
-if (/[?&]test/.test(location.search)) window.__ville = {rendu, image, entrer, sortir, libre, allerLieu, zoneHugo, zoneBat, solEn, sauter, heros, entrerPiece, surMer, navires, cargo, agir, ressortir, camB, groupeHugo_: groupeHugo, ruesV, voisinsRue, hautTuile, maisonsDe, get marche() { return marche; }, get camC() { return camC; }, places, echMaison, scene, cam, heure: () => ambiance, visite, BATS, A, groupeHugo};
+if (/[?&]test/.test(location.search)) window.__ville = {allerA, voieLibre, hSol, voitures, rendu, image, entrer, sortir, libre, allerLieu, zoneHugo, zoneBat, solEn, sauter, heros, entrerPiece, surMer, navires, cargo, agir, ressortir, camB, groupeHugo_: groupeHugo, ruesV, voisinsRue, hautTuile, maisonsDe, get marche() { return marche; }, get camC() { return camC; }, places, echMaison, scene, cam, heure: () => ambiance, visite, BATS, A, groupeHugo};
 const tris = [], champT = new THREE.Frustum(), matT = new THREE.Matrix4(), spT = new THREE.Sphere(), cleT = new Float32Array(33);
 function trier(maitre, geos, {mats = [], rayon = 1, extra = null, plafond = 340} = {}) {
 const max = maitre.instanceMatrix.count, vues = [];
@@ -2094,6 +2126,84 @@ function montrerDetails(tout = false) { if (!tout) camions.forEach(c => { c.g.vi
 mMaisons.forEach((m, y) => trier(m, [GEOS_PRES[y], GEOS[y], GEOS_LOIN[y]], {mats: [mPres], rayon: 1}));
 mVeg.forEach((m, k) => { const p = [geoPin, geoRond, geoPalmier][k]; trier(m, [p, p, [pinLoin, rondLoin, palmierLoin][k]], {rayon: 1}); });
 [mHabit, mReste, mCaisse, mCabine].forEach(m => trier(m, [m.geometry], {rayon: .5})); trier(mA, [mA.geometry], {rayon: 5}); trier(mCap, [mCap.geometry], {rayon: 1.2, extra: 'voie'}); trier(mPoteau, [mPoteau.geometry], {rayon: .7}); trier(mRocher, [mRocher.geometry], {rayon: .6});
+const enRue = t => t.rue && !t.couvert && t.d < rvIvu - 1 && t.k > .5, R0 = .266, RL = .6, RMAXI = .6;
+const setRue = new Set(ruesV), paires = ruesV.flatMap(i => A[i].voisins.filter(v => v > i && setRue.has(v)).map(v => [i, v]));
+const geoRampe = (() => { const g = new THREE.BufferGeometry(), a = [-.5, 0, 0], b = [.5, 0, 0], c = [.5, 1, 1], d = [-.5, 1, 1], e = [.5, 0, 1], f = [-.5, 0, 1]; g.setAttribute('position', new THREE.Float32BufferAttribute([a, c, b, a, d, c, b, c, e, a, f, d].flat(), 3)); g.computeVertexNormals(); g.setAttribute('voie', new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, paires.length)), 1)); return g; })();
+const mRampe = new THREE.InstancedMesh(geoRampe, matCap, Math.max(1, paires.length)); mRampe.receiveShadow = true; mRampe.frustumCulled = false; mRampe.setColorAt(0, C('#ffffff')); scene.add(mRampe);
+function majRampes() {
+let n = 0; for (const [i, v] of paires) { const h = hautTuile(A[i]) - hautTuile(A[v]), b = h > 0 ? v : i, t = A[b], u = A[h > 0 ? i : v], dh = Math.abs(h); if (dh < .02 || dh > RMAXI || !enRue(t) || !enRue(u)) continue;
+const a = Math.atan2(u.x - t.x, u.z - t.z); mRampe.setMatrixAt(n, m4.compose(v3.set(t.x + Math.sin(a) * R0, hautTuile(t), t.z + Math.cos(a) * R0), qR.setFromAxisAngle(axeY, a), s3.set(1, dh, RL))); mCap.getColorAt(b, tmpC); mRampe.setColorAt(n, tmpC); geoRampe.attributes.voie.array[n] = voieA.array[b]; n++; }
+mRampe.count = n; mRampe.instanceMatrix.needsUpdate = mRampe.instanceColor.needsUpdate = true;
+}
+trier(mRampe, [geoRampe], {rayon: .8, extra: 'voie'});
+function hRue(a, b, u) { const ha = hautTuile(a), hb = hautTuile(b), d = hb - ha; if (Math.abs(d) < .02 || Math.abs(d) > RMAXI) return lerp(ha, hb, u); const f = clamp(((d > 0 ? u : 1 - u) * S3 - R0) / RL); return d > 0 ? ha + d * f : hb - d * f; }
+function hSol(i, x, z) {
+const t = A[i], h0 = hautTuile(t); let h = h0; if (!enRue(t)) return h0;
+for (const v of t.voisins) { const u = A[v], d = hautTuile(u) - h0; if (d < .02 || d > RMAXI || !setRue.has(v) || !enRue(u)) continue; const l = Math.hypot(u.x - t.x, u.z - t.z), ux = (u.x - t.x) / l, uz = (u.z - t.z) / l, px = x - t.x, pz = z - t.z; if (Math.abs(px * uz - pz * ux) > .5) continue; h = Math.max(h, h0 + d * clamp((px * ux + pz * uz - R0) / RL)); }
+return h;
+}
+const uCiel = {haut: {value: C('#58b7ec')}, bas: {value: C('#ffffff')}, sol: {value: dirSoleil}, solC: {value: C('#ffffff')}, uNuit, t: {value: 0}}, CIELS = ['#3fa6e6', '#6f62b8', '#0b1238'].map(c => C(c));
+const ciel = new THREE.Mesh(new THREE.SphereGeometry(300, 20, 12), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false, uniforms: uCiel,
+vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+fragmentShader: `varying vec3 vD; uniform vec3 haut, bas, sol, solC; uniform float uNuit, t;
+float ha(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float br(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(ha(i), ha(i + vec2(1, 0)), f.x), mix(ha(i + vec2(0, 1)), ha(i + vec2(1, 1)), f.x), f.y); }
+void main() { vec3 d = normalize(vD); float y = max(d.y, 0.), s = max(dot(d, sol), 0.);
+vec3 c = mix(bas, haut, smoothstep(0., .62, y)); c += solC * (pow(s, 9.) * .22 * (1. - uNuit * .7) + smoothstep(.9975, .9982, s) * .9);
+if (y > .03) { vec2 p = d.xz / (y + .22) * 1.7 + vec2(t * .006, 0.); float n = br(p) * .65 + br(p * 2.7 + 7.) * .35, m = smoothstep(.56, .62, n) * smoothstep(.03, .2, y); c = mix(c, mix(vec3(1.), haut * .5 + solC * .12, uNuit), m * mix(.75, .35, uNuit)); }
+if (uNuit > .7) { vec2 q = d.xz / (1. + y) * 60., g = floor(q); float e = ha(g); c += step(.972, e) * smoothstep(.16, .04, length(fract(q) - .5)) * (.5 + .5 * sin(t * 2. + e * 90.)) * smoothstep(.05, .3, y); }
+gl_FragColor = vec4(c, 1.);
+#include <colorspace_fragment>
+}`})); ciel.renderOrder = -20; ciel.frustumCulled = false; ciel.visible = false; ciel.castShadow = false; scene.add(ciel);
+scene.fog = new THREE.Fog(0xffffff, 1e5, 2e5); matMer.fog = false;
+const NFLEUR = 260, geoFleur = fusion([...[0, 2.1, 4.2].map(a => [new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-.018, 0, 0, .018, 0, 0, .03, .1, .02], 3)).rotateY(a), '#58ab3c']), ...[.6, 3.7].map(a => [new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([.018, 0, 0, -.018, 0, 0, .02, .085, .03], 3)).rotateY(a), '#79c94f']), [geoBoite(.008, .1, .008), '#4c9a35'], [geoBoite(.045, .022, .045, 0, .095), '#ffffff', 1], [geoBoite(.018, .03, .018, 0, .095), '#ffd23f']]);
+const mFleur = new THREE.InstancedMesh(geoFleur, (() => { const m = matVille(); m.side = THREE.DoubleSide; return m; })(), NFLEUR); mFleur.frustumCulled = false; mFleur.visible = false; mFleur.count = 0; mFleur.receiveShadow = true; scene.add(mFleur);
+const PETALES = ['#ff5f8a', '#ffcf3f', '#ffffff', '#a77bff', '#ff8a3d'].map(c => C(c)), hasardN = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }; let fleurT = -1, obst = [];
+const lampesXZ = lampes.map(r => ({i: r.i, x: A[r.i].x + Math.cos(r.ry) * .78, z: A[r.i].z - Math.sin(r.ry) * .78, r: .13}));
+function semer(i0) {
+fleurT = i0; obst = lampesXZ.filter(o => enRue(A[o.i]) && Math.hypot(o.x - A[i0].x, o.z - A[i0].z) < 3);  // un lampadaire ou un arbre, on le contourne
+for (const a of vegetal.flat()) { const t = A[a.i], x = t.x + a.dx, z = t.z + a.dz; if (Math.hypot(x - A[i0].x, z - A[i0].z) < 3 && t.k > .5 && !t.bat && (a.sorte === 'plage' ? t.d >= rvIvu : a.sorte === 'allee' ? t.d < rvIvu - 1 && !t.couvert : t.d < rvIvu && !maisonsDe[a.i].some(k => echMaison[k] > .5))) obst.push({x, z, r: .15}); }
+const vues = new Set([i0]); let bord = [i0], n = 0; for (let r = 0; r < 4; r++) { bord = bord.flatMap(i => A[i].voisins).filter(v => !vues.has(v) && vues.add(v)); }
+for (const i of vues) { const t = A[i]; if (t.rue && !t.couvert || t.bat || t.couvert || t.d >= rvIvu || t.k < .9 || t.d === 0) continue; const pr = [i, ...t.voisins].flatMap(c => maisonsDe[c].filter(k => echMaison[k] > .5).map(k => [A[c].x + places[k].dx, A[c].z + places[k].dz]));
+for (let k = 0, mis = 0; k < 16 && mis < 9 && n < NFLEUR; k++) { const a = hasardN(i * 31 + k) * 6.283, r = Math.sqrt(hasardN(i * 17 + k * 3 + 5)) * .82, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (pr.some(p => Math.hypot(p[0] - x, p[1] - z) < .37)) continue; mFleur.setMatrixAt(n, m4.compose(v3.set(x, hautTuile(t), z), qR.setFromAxisAngle(axeY, a * 5), s3.setScalar(.75 + hasardN(k + i) * .7))); mFleur.setColorAt(n, PETALES[(i + (k >> 1)) % 5]); n++; mis++; } }
+mFleur.count = n; mFleur.instanceMatrix.needsUpdate = true; if (mFleur.instanceColor) mFleur.instanceColor.needsUpdate = true;
+}
+const NPA = 12, geoAile = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -.03, .055, 0, -.045, .05, 0, .04, 0, 0, -.03, .05, 0, .04, 0, 0, .03], 3)), mAile = new THREE.InstancedMesh(geoAile, new THREE.MeshBasicMaterial({side: THREE.DoubleSide}), NPA * 2), papillons = Array.from({length: NPA}, (_, k) => ({x: 1e9, z: 0, y: 0, p: k * 1.7})), cPap = ['#ff9d2e', '#ffffff', '#ffe04d', '#7fd0ff'].map(c => C(c)), LUCI = C('#ffef8a'), qA = new THREE.Quaternion(), axeZ = new THREE.Vector3(0, 0, 1);
+mAile.frustumCulled = false; mAile.visible = false; scene.add(mAile);
+const NPO = 10, mPous = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.034, 0), new THREE.MeshLambertMaterial({color: 0xf3e6cf, flatShading: true}), NPO), pous = Array.from({length: NPO}, () => ({v: 0, x: 0, y: 0, z: 0, a: 0})); let iPous = 0; mPous.frustumCulled = false; mPous.visible = false; scene.add(mPous);
+const poussiere = n => { for (let k = 0; k < n; k++) { const p = pous[iPous++ % NPO]; Object.assign(p, {v: 1, x: marche.x, y: marche.pied + .02, z: marche.z, a: Math.random() * 6.283}); } };
+const mCible = new THREE.Mesh(new THREE.RingGeometry(.12, .17, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color: 0xffcf3f, transparent: true, depthWrite: false, fog: false})); mCible.visible = false; scene.add(mCible);
+const mains = new THREE.Group(), matManche = new THREE.MeshLambertMaterial({color: 0xffffff}); mains.scale.set(.62, .62, 1); camB.add(mains);
+const [mG, mD] = [-1, 1].map(s => { const g = new THREE.Group(), a = new THREE.Mesh(new THREE.BoxGeometry(.036, .036, .07), matManche), b = new THREE.Mesh(new THREE.BoxGeometry(.034, .034, .036), new THREE.MeshLambertMaterial({color: 0xf1c7a0})); a.position.z = .035; b.position.z = -.018; g.add(a, b); g.userData.s = s; mains.add(g); return g; });
+mains.traverse(o => { if (o.isMesh) o.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n gl_Position.z = gl_Position.z * .05 - .95 * gl_Position.w;'); }; });  // les mains passent devant les murs
+function bruitPas(f, v) { if (!sonOn || !audio) return; const t = audio.currentTime, s = audio.createBufferSource(), q = audio.createBiquadFilter(), g = audio.createGain(); s.buffer = audio.bruit; q.type = 'bandpass'; q.frequency.value = f * (.9 + Math.random() * .2); q.Q.value = .8; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .09); s.connect(q); q.connect(g); g.connect(audio.maitre); s.start(t, Math.random()); s.stop(t + .1); }
+const vibrer = n => { try { if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(n); } catch {} };
+function gene(q) { const m = marche; if (!m || m.hugo || m.salle || m.trajet || q.b < 0) return false; const a = A[q.a], b = A[q.b], u = Math.min(1, q.t), l = Math.hypot(b.x - a.x, b.z - a.z) || 1, ux = (b.x - a.x) / l, uz = (b.z - a.z) / l, x = m.x - (a.x + (b.x - a.x) * u - uz * q.cote), z = m.z - (a.z + (b.z - a.z) * u + ux * q.cote), d = x * ux + z * uz; return d > -.1 && d < .85 && Math.abs(x * uz - z * ux) < .28; }
+function decorBalade(dt, temps) {
+const m = marche, dehorsV = !!m && !m.salle, ville = dehorsV && !m.hugo && !m.trajet;
+ciel.visible = dehorsV; mAile.visible = mPous.visible = ville; mFleur.visible = ville && H < 30; mains.visible = !!m && vue1 && m.recul < .3 && !m.trajet; mCible.visible = !!m && !!m.but;
+scene.fog.near = dehorsV ? 10 : 1e5; scene.fog.far = dehorsV ? 170 : 2e5; if (!m) return;
+const sc = m.salle ? m.salle.s : scene; if (camB.parent !== sc) sc.add(camB); if (mCible.parent !== sc) sc.add(mCible);
+if (m.but) { mCible.position.set(m.but.x, m.but.y + .03, m.but.z); mCible.scale.setScalar(1 + .16 * Math.sin(temps * 7)); }
+if (dehorsV) { ciel.position.copy(camB.position); uCiel.t.value = temps; uCiel.bas.value.copy(uMer.uBrume.value); uCiel.haut.value.lerp(CIELS[ambiance], 1 - Math.exp(-3 * dt)); uCiel.solC.value.copy(CS.solC); scene.fog.color.copy(uMer.uBrume.value); }
+if (!ville) return; if (fleurT !== m.t) semer(m.t);
+const nuit = uNuit.value > .7; papillons.forEach((p, k) => { if (Math.hypot(p.x - m.x, p.z - m.z) > 5) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * 3; p.x = m.x + Math.cos(a) * r; p.z = m.z + Math.sin(a) * r; p.y = m.pied + .25 + Math.random() * .5; }
+const w = temps * .8 + p.p, x = p.x + Math.sin(w) * .5, z = p.z + Math.cos(w * .7) * .5, y = p.y + Math.sin(w * 2.3) * .12, bat = nuit ? .2 : Math.sin(temps * 16 + p.p * 5) * 1.05; qR.setFromAxisAngle(axeY, Math.atan2(Math.cos(w), -Math.sin(w * .7)));
+for (const s of [0, 1]) { qA.setFromAxisAngle(axeZ, s ? Math.PI - bat : bat); mAile.setMatrixAt(k * 2 + s, m4.compose(v3.set(x, y, z), qA.premultiply(qR), s3.setScalar(nuit ? .28 + .2 * Math.sin(temps * 3 + p.p * 3) : .9))); mAile.setColorAt(k * 2 + s, nuit ? LUCI : cPap[k % 4]); } }); mAile.instanceMatrix.needsUpdate = mAile.instanceColor.needsUpdate = true;
+pous.forEach((p, k) => { p.v = Math.max(0, p.v - dt * 2.6); const r = (1 - p.v) * .16; mPous.setMatrixAt(k, p.v > 0 ? m4.compose(v3.set(p.x + Math.cos(p.a) * r, p.y + (1 - p.v) * .07, p.z + Math.sin(p.a) * r), q0, s3.setScalar(p.v)) : ZERO); }); mPous.instanceMatrix.needsUpdate = true;
+}
+function voieLibre(ax, az, bx, bz) { const d = Math.hypot(bx - ax, bz - az), n = Math.ceil(d / .2); let t = caseProche(marche.t, ax, az)[0]; for (let k = 0; k <= n; k++) { const x = lerp(ax, bx, k / Math.max(1, n)), z = lerp(az, bz, k / Math.max(1, n)); t = caseProche(t, x, z)[0]; if (!terre(A[t], rvIvu) || Math.hypot(x - A[centre].x, z - A[centre].z) < 1.5) return false; for (const c of [t, ...A[t].voisins]) for (const h of maisonsDe[c]) if (echMaison[h] > .5 && Math.hypot(A[c].x + places[h].dx - x, A[c].z + places[h].dz - z) < .38) return false; } return true; }
+function allerA(p) {
+const m = marche; if (!m || m.trajet) return; choisirMaison(-1); $('#mAide').classList.add('parti'); m.but = {x: p.x, y: p.y, z: p.z, via: [], bloc: 0};
+if (m.salle || m.hugo || voieLibre(m.x, m.z, p.x, p.z)) return;
+const s = rueVers(m.x, m.z, 0), e = rueVers(p.x, p.z, 0); if (s < 0 || e < 0) return; const de = new Map([[s, -1]]), file = [s]; for (let k = 0; k < file.length && !de.has(e); k++) for (const v of voisinsRue[file[k]]) if (!de.has(v) && enRue(A[v])) { de.set(v, file[k]); file.push(v); }
+if (de.has(e)) for (let c = e; c >= 0; c = de.get(c)) m.but.via.unshift(A[c]);
+}
+function versBut(dt, vitesse) {
+const m = marche, b = m.but; if (b.via.length) { if (nImage % 6 === 0) while (b.via.length && voieLibre(m.x, m.z, (b.via[1] || b).x, (b.via[1] || b).z)) b.via.shift(); if (b.via.length && Math.hypot(b.via[0].x - m.x, b.via[0].z - m.z) < .25) b.via.shift(); }
+const q = b.via[0] || b, x = q.x - m.x, z = q.z - m.z, d = Math.hypot(x, z); b.bloc = vitesse < .35 ? b.bloc + dt : 0; if (!b.via.length && d < .16 || b.bloc > .6) { m.but = null; return null; }
+if (regard.id === null && d > .3) { const e = Math.atan2(x, z) - m.cap; m.cap += Math.atan2(Math.sin(e), Math.cos(e)) * (1 - Math.exp(-3.2 * dt)); } return [x / d, z / d];
+}
 jumeler(); requestAnimationFrame(boucle);
 }
 const fps = [];
